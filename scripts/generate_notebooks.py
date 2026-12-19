@@ -51,13 +51,13 @@ METHOD_DOCS = {
     "z-score": "optimisation.md#z-scores-and-the-composite", "greedy-max-coverage": "optimisation.md#greedy-maximum-coverage",
 }
 
-PARAMS = '''# Parameters (Fabric pipelines and notebookutils.notebook.run / runMultiple override these). Empty = default.
-env = ""             # "" = auto: "fabric" inside Fabric, "local" elsewhere (config/environments/<env>.yaml)
-config_dir = ""      # "" = config bundled in the renewal wheel (or the repo's config/ in a local checkout)
-code_uri = ""        # OneLake path of the renewal wheel, e.g. abfss://<ws>@onelake.dfs.fabric.microsoft.com/lh_renewal_bronze.Lakehouse/Files/code/renewal-1.0.0-py3-none-any.whl ("" = already installed)
-run_id = ""          # "" = a new run id (the orchestrator passes one id to every notebook)
-as_of_date = ""      # "" = run.as_of_date in config/pipeline.yaml (YYYY-MM-DD)
-workspace = ""       # "" = storage.workspace in the environment file
+PARAMS = '''# Parameters: Fabric pipelines and notebookutils.notebook.run / runMultiple override these. Empty means default.
+env = ""             # empty: fabric inside Fabric, local elsewhere; selects config/environments/<env>.yaml
+config_dir = ""      # empty: config bundled in the renewal wheel, or the repo config/ folder in a local checkout
+code_uri = ""        # OneLake path of the renewal wheel printed by make deploy; empty: package already installed
+run_id = ""          # empty: a new run id; the orchestrator passes one id to every notebook
+as_of_date = ""      # empty: run.as_of_date in config/pipeline.yaml; format YYYY-MM-DD
+workspace = ""       # empty: storage.workspace in the environment file
 overrides_json = ""  # JSON merged on top of the config, e.g. {"tasks": {"c4": {"alpha": 0.01}}}'''
 
 BOOTSTRAP = '''import os
@@ -204,7 +204,7 @@ adding a step never means editing this notebook.
     return notebook([
         md(head),
         md("## 1 · Parameters"),
-        code(PARAMS + '\nonly = ""            # "" = every activity; else comma-separated activity names, notebook names or task prefixes',
+        code(PARAMS + '\nonly = ""            # empty: every activity; else comma-separated activity names, notebook names or task prefixes',
              ["parameters"]),
         md("## 2 · Load the code"),
         code(BOOTSTRAP),
