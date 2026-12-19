@@ -99,7 +99,9 @@ def code(text: str, tags: list[str] | None = None) -> dict:
             "source": text.strip("\n").splitlines(keepends=True)}
 
 
-def notebook(cells: list[dict]) -> dict:
+def notebook(cells: list[dict], name: str = "nb") -> dict:
+    for i, c in enumerate(cells):          # stable cell ids (nbformat 4.5): same input -> byte-identical notebook
+        c["id"] = f"{name[:40]}-{i:02d}"
     return {"nbformat": 4, "nbformat_minor": 5, "metadata": METADATA, "cells": cells}
 
 
@@ -173,7 +175,7 @@ print({{k: v for k, v in rt.summary.items() if k != "tables_written"}})'''),
 if on_fabric():   # top level, never inside try/except
     import notebookutils
     notebookutils.notebook.exit(exit_value)'''),
-    ])
+    ], name)
 
 
 def orchestrator_notebook(acts: list[dict]) -> dict:
@@ -249,7 +251,7 @@ print("failed checks:", failed.count())
 exit_value = json.dumps({"run_id": RUN_ID, "steps": log.count(), "failed_checks": failed.count()})'''),
         code('''if on_fabric():
     notebookutils.notebook.exit(exit_value)'''),
-    ])
+    ], "nb_99_run_all")
 
 
 def build() -> dict[str, dict]:
