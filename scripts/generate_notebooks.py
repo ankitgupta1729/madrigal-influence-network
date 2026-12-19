@@ -18,7 +18,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NB_DIR = os.path.join(ROOT, "notebooks")
-REPO_URL = "https://github.com/ankitgupta1729/madrigal-renewal-fabric"
+REPO_URL = "https://github.com/ankitgupta1729/madrigal-influence-network"
 
 METADATA = {
     "kernel_info": {"name": "synapse_pyspark"},

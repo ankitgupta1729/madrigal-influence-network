@@ -24,11 +24,11 @@ use the workspace **id** (a GUID, from the browser URL `…/groups/<id>/…`) wh
 ## 1. Get the code and install the tools
 
 ```bash
-git clone https://github.com/ankitgupta1729/madrigal-renewal-fabric.git
+git clone https://github.com/ankitgupta1729/madrigal-influence-network.git
 ```
 
 ```bash
-cd madrigal-renewal-fabric && python -m venv .venv && source .venv/bin/activate
+cd madrigal-influence-network && python -m venv .venv && source .venv/bin/activate
 ```
 
 (On Windows: `.venv\Scripts\activate`.)

@@ -38,11 +38,11 @@ level up to running every notebook end to end.
 ### Run in Microsoft Fabric (VS Code)
 
 ```bash
-git clone https://github.com/ankitgupta1729/madrigal-renewal-fabric.git
+git clone https://github.com/ankitgupta1729/madrigal-influence-network.git
 ```
 
 ```bash
-cd madrigal-renewal-fabric && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" ms-fabric-cli
+cd madrigal-influence-network && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" ms-fabric-cli
 ```
 
 ```bash
