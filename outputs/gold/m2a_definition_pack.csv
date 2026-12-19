@@ -1,0 +1,13 @@
+stage,stage_name,code_type,code,description,rule,version,as_of_date,run_id,code_list_version
+Tx,treated,RX,REZDIFFRA,Rezdiffra counts as therapy (BR-02),"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+R,rezdiffra,RX,REZDIFFRA,Rezdiffra pharmacy claim,"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+R,rezdiffra,SP,REZDIFFRA,Rezdiffra specialty-pharmacy dispense,"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+D,diagnosed,DX,K75.81,MASH / NASH diagnosis,"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Tx,treated,RX,WEGOVY,GLP-1 therapy (BR-02),"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Tx,treated,RX,OZEMPIC,GLP-1 therapy (BR-02),"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+T,tested,PX,91200,Liver elastography (includes Velacur),"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+T,tested,PX,76981,Shear-wave elastography,"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+T,tested,LAB,FIB4,FIB-4 blood test,"first occurrence per patient; same-day ties: specialty rank (reference/specialties.csv), then lowest NPI",BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+EXCLUDE,exclusion,DX,K70.30,Alcohol-related liver disease,patient removed if the code appears at any time,BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+EXCLUDE,exclusion,DX,B18.2,Chronic viral hepatitis C,patient removed if the code appears at any time,BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+EXCLUDE,exclusion,AGE,<18,under-age patients,removed if younger than this at the first stage event,BR01_v1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

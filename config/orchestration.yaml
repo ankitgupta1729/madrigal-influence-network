@@ -1,0 +1,29 @@
+# Notebook run order (a DAG). notebooks/99_orchestration/nb_99_run_all turns this into
+# notebookutils.notebook.runMultiple(...) on Fabric and into sequential papermill runs locally.
+# "path" is the notebook name in the Fabric workspace (= file name without .ipynb).
+timeout_per_cell_seconds: 3600
+dag_timeout_seconds: 43200
+concurrency: 4
+retry: 0
+activities:
+  - {name: generate_bronze,   path: nb_00_generate_synthetic_bronze, folder: 00_platform, dependencies: [], only_if_input_mode: synthetic}
+  - {name: bronze_to_silver,  path: nb_01_bronze_to_silver,          folder: 00_platform, dependencies: [generate_bronze]}
+  - {name: phase1_network,    path: nb_02_phase1_network,            folder: 00_platform, dependencies: [bronze_to_silver]}
+  - {name: m2a_01,            path: m2a_01_definitions,              folder: m2a_funnel, dependencies: [bronze_to_silver]}
+  - {name: m2a_02,            path: m2a_02_episodes_funnel,          folder: m2a_funnel, dependencies: [m2a_01]}
+  - {name: m2a_03,            path: m2a_03_conversion_survival,      folder: m2a_funnel, dependencies: [m2a_02]}
+  - {name: m2a_04,            path: m2a_04_maturity_stats,           folder: m2a_funnel, dependencies: [m2a_02, phase1_network]}
+  - {name: m3a_01,            path: m3a_01_hcp_hco_mapping,          folder: m3a_hco_flow, dependencies: [bronze_to_silver, m2a_02]}
+  - {name: m3a_02,            path: m3a_02_handoffs,                 folder: m3a_hco_flow, dependencies: [m3a_01]}
+  - {name: m3a_03,            path: m3a_03_hco_graph,                folder: m3a_hco_flow, dependencies: [m3a_02]}
+  - {name: m3a_04,            path: m3a_04_handover_c3,              folder: m3a_hco_flow, dependencies: [m3a_03]}
+  - {name: c2_01,             path: c2_01_profile_capture,           folder: c2_testing, dependencies: [bronze_to_silver]}
+  - {name: c2_02,             path: c2_02_conversion,                folder: c2_testing, dependencies: [c2_01, m2a_02]}
+  - {name: c2_03,             path: c2_03_adoption,                  folder: c2_testing, dependencies: [c2_01, phase1_network]}
+  - {name: c2_04,             path: c2_04_handover_c3,               folder: c2_testing, dependencies: [c2_02, c2_03]}
+  - {name: c4_01,             path: c4_01_plan_rules,                folder: c4_partnerships, dependencies: [bronze_to_silver]}
+  - {name: c4_02,             path: c4_02_subnetwork_hubs,           folder: c4_partnerships, dependencies: [c4_01, m2a_02, m3a_01]}
+  - {name: c4_03,             path: c4_03_gaps_candidates,           folder: c4_partnerships, dependencies: [c4_02]}
+  - {name: c4_04,             path: c4_04_evidence_pack,             folder: c4_partnerships, dependencies: [c4_03]}
+  - {name: c3_01,             path: c3_01_factors_eligibility,       folder: c3_placement, dependencies: [c2_04, m3a_04, m2a_02, phase1_network]}
+  - {name: c3_02,             path: c3_02_placement_engine,          folder: c3_placement, dependencies: [c3_01]}

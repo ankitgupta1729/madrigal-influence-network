@@ -1,0 +1,3 @@
+test,question,group_1,rest,statistic,p_value,note,as_of_date,run_id,code_list_version
+log-rank,Is time from test to Rezdiffra different for patients of the most central doctors (PageRank group 1)?,240,2074,0.2536074182,0.6145463599,observed - expected events in group 1 = 2.6,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+chi-square (Yates),Is the 180-day Rezdiffra share different for group 1?,148,1498,0,1,"group 1 21/148, rest 211/1498, odds ratio 1.01",2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

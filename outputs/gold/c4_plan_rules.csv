@@ -1,0 +1,10 @@
+plan,region,requirement,test_acceptance,source,effective_from,effective_to,in_force,as_of_date,run_id,code_list_version
+Meridian Medicare Advantage,Midwest,Hepatologist prescribes,FIB-4 + elastography,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Atlas Commercial PPO,Midwest,Any specialist,Velacur accepted,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Harbor Medicaid,West,Hepatologist prescribes,Biopsy or elastography,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Atlas Commercial PPO,West,Hepatologist prescribes,Velacur accepted,Market Access (synthetic),2027-03-01,,False,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Atlas Commercial PPO,Northeast,GI or hepatologist prescribes,Velacur accepted,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Summit HMO,Northeast,Any specialist,FIB-4 + elastography,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Harbor Medicaid,Northeast,Any specialist,Velacur accepted,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Summit HMO,West,GI or hepatologist prescribes,Velacur accepted,Market Access (synthetic),2026-01-01,,True,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Harbor Medicaid,Midwest,Hepatologist prescribes,Biopsy only,Market Access (synthetic),2024-01-01,2025-12-31,False,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

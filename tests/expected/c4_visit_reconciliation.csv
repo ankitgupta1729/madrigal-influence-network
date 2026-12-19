@@ -1,0 +1,9 @@
+step,rows_dropped,rows
+doctor not in the HCP table (no specialty),0,
+visits kept,0,6239
+visits read,0,9507
+invalid NPI (not 10 digits / fails Luhn check),2,
+unreadable date,0,
+dated after the snapshot date,1,
+before the lookback window,2899,
+not MASH-relevant,366,

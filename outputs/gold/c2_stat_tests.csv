@@ -1,0 +1,3 @@
+test,question,statistic,p_value,note,as_of_date,run_id,code_list_version
+chi-square (Yates),Do doctors with high peer exposure (>= median) start testing more often?,4.100929081,0.04285965531,"high exposure 29/373, low exposure 14/354 doctor-months; descriptive, not causal",2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+Mann-Whitney U,Are testers more central (phase-1 PageRank) than non-testers?,492,0.008882890457,P(random tester more central than random non-tester) = 0.31,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

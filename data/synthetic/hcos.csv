@@ -1,0 +1,25 @@
+hco_id,hco_npi,hco_name,address,zip,metro,region,state,latitude,longitude,system_id,system_name,kind
+H1,1005000074,Lakeside Main Hospital,12 Main Street,02101,Lakeside,Northeast,MA,42.3045,-71.0189,SYS1,Lakeside Health System,hospital
+H2,1005000140,Lakeside North Hospital,400 North Avenue,02102,Lakeside,Northeast,MA,42.4787,-70.8606,SYS1,Lakeside Health System,hospital
+H4,1005000280,Oak Street Clinic,88 Oak Street,02103,Lakeside,Northeast,MA,42.4882,-71.0109,SYS3,Oak Street (independent),clinic
+H5,1005000355,Hillcrest Liver Center,5 Hillcrest Road,02104,Lakeside,Northeast,MA,42.2833,-70.9703,SYS4,Hillcrest Partners,liver
+H11,1005000777,Harbor View Medical Group,210 Harbor Boulevard,02105,Lakeside,Northeast,MA,42.1836,-71.035,SYS1,Lakeside Health System,clinic
+H12,1005000843,Elm Park Family Practice,17 Elm Park Drive,02106,Lakeside,Northeast,MA,42.3063,-71.2531,SYS5,Elm Park (independent),family
+H13,1005000918,Beacon Endocrine Associates,73 Beacon Street,02107,Lakeside,Northeast,MA,42.3392,-71.291,SYS4,Hillcrest Partners,endo
+H14,1005000983,Quarry Hill Digestive Health,9 Quarry Hill Lane,02108,Lakeside,Northeast,MA,42.3958,-71.3193,SYS6,Quarry Hill (independent),gi
+H3,1005000215,Riverside Medical Center,1 River Road,60601,Prairie City,Midwest,IL,42.0031,-87.745,SYS2,Riverside Health,hospital
+H6,1005000421,Pine Valley GI,300 Pine Valley Parkway,60602,Prairie City,Midwest,IL,41.7328,-87.6747,SYS2,Riverside Health,gi
+H7,1005000496,Prairie General Hospital,2500 Prairie Avenue,60603,Prairie City,Midwest,IL,41.6986,-87.6506,SYS7,Prairie Health,hospital
+H15,1005001056,Lakeshore Liver Institute,640 Lakeshore Drive,60604,Prairie City,Midwest,IL,41.9176,-87.7373,SYS7,Prairie Health,liver
+H16,1005001122,Westfield Family Medicine,77 Westfield Road,60605,Prairie City,Midwest,IL,41.755,-87.447,SYS8,Westfield (independent),family
+H17,1005001197,Northbrook Endocrinology,150 Northbrook Court,60606,Prairie City,Midwest,IL,41.9509,-87.5549,SYS2,Riverside Health,endo
+H18,1005001262,Southgate Community Clinic,31 Southgate Street,60607,Prairie City,Midwest,IL,41.9528,-87.8686,SYS9,Southgate (independent),clinic
+H19,1005001338,Cedar Grove Medical Plaza,908 Cedar Grove Avenue,60608,Prairie City,Midwest,IL,41.7673,-87.7745,SYS7,Prairie Health,clinic
+H8,1005000561,Bayview University Health,500 University Way,94101,Bayview,West,CA,37.839,-122.2337,SYS10,Bayview University,hospital
+H9,1005000637,Golden Gate Digestive Care,45 Golden Gate Avenue,94102,Bayview,West,CA,37.7123,-122.2493,SYS11,Golden Gate (independent),gi
+H10,1005000702,Sunset Family Medicine,1200 Sunset Boulevard,94103,Bayview,West,CA,37.8919,-122.4198,SYS12,Sunset (independent),family
+H20,1005001403,Mission Bay Liver Clinic,60 Mission Bay Street,94104,Bayview,West,CA,37.8651,-122.5558,SYS10,Bayview University,liver
+H21,1005001478,Twin Peaks Endocrine Group,33 Twin Peaks Road,94105,Bayview,West,CA,37.6335,-122.5691,SYS13,Twin Peaks (independent),endo
+H22,1005001544,Presidio Medical Center,2 Presidio Avenue,94106,Bayview,West,CA,37.8704,-122.4535,SYS14,Presidio Health,hospital
+H23,1005001619,Marina Primary Care,18 Marina Boulevard,94107,Bayview,West,CA,37.9156,-122.4506,SYS14,Presidio Health,family
+H24,1005001684,Ocean Park Health Center,720 Ocean Park Drive,94108,Bayview,West,CA,37.8628,-122.5642,SYS15,Ocean Park (independent),clinic

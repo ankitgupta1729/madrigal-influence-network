@@ -1,0 +1,6 @@
+step,rows
+dropped: NPI is not a known individual doctor,1
+dropped: after the data end date,1
+claims kept,9503
+dropped: invalid NPI,2
+claims read,9507

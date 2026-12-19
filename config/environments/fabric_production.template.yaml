@@ -1,0 +1,31 @@
+# TEMPLATE for running on the real Madrigal data. Copy to environments/fabric_production.yaml, fill in the values,
+# keep it out of a public repository (it names internal workspaces and tables), and run with env=fabric_production.
+platform: fabric
+input:
+  mode: source                  # bronze is your real data: the synthetic generator is skipped
+storage:
+  access: catalog
+  workspace: "<analytics workspace name or id>"
+  lakehouses:
+    bronze: "<bronze lakehouse with the source shortcuts>"
+    silver: "<silver lakehouse for cleaned and internal tables>"
+    gold: "<gold lakehouse for task outputs>"
+  schema: dbo
+  use_schemas: true
+# Each logical input -> the physical table (any Spark table name, e.g. `ws`.`lakehouse`.`schema`.`table`) and a column
+# map {our_column: their_column}. Columns not listed keep their name. Values here are placeholders.
+sources:
+  claims:          {table: "<claims fact table>", columns: {patient_id: "<patient id column>", hcp_npi: "<prescriber npi column>", facility_id: "<billing / facility id column>", event_date: "<event date column>", code_type: "<event type column>", code: "<event code column>", payer_plan: "<plan column>"}}
+  hcp_demographics: {table: "<demographics table>", columns: {hcp_npi: "<npi column>", full_name: "<name column>", madrigal_specialty: "<specialty column>", latitude: "<lat column>", longitude: "<lon column>", primary_parent_vid: "<primary parent id column>", status: "<status column>", region: "<region column>", state: "<state column>", metro: "<market column>"}}
+  hco_reference:   {table: "<hco table>", columns: {}}
+  patients:        {table: "<patient dimension>", columns: {}}
+  velacur_device_tests: {table: "<device feed>", columns: {}}
+  areas:           {table: "<zip / area table>", columns: {}}
+  area_plan_lives: {table: "<lives by area and plan>", columns: {}}
+  market_access_plan_rules: {table: "<C4-01 plan rules>", columns: {}}
+  site_operations: {table: "<device operations data>", columns: {}}
+phase1:
+  source: existing              # read the phase-1 pipeline's tables instead of building a stand-in
+  edges_table: "<phase-1 edges table>"
+  influence_table: "<phase-1 influence table>"
+  network: "<patient segment network name>"   # which network of the phase-1 tables to read

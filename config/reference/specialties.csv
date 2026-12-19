@@ -1,0 +1,9 @@
+specialty,group,same_day_rank,description
+ENDO,ENDO,4,Endocrinologist
+APP_ENDO,ENDO,7,Advanced practice provider in endocrinology
+GI,GIHEP,2,Gastroenterologist
+HEP,GIHEP,3,Hepatologist
+APP_GI,GIHEP,5,Advanced practice provider in gastroenterology
+APP_HEP,GIHEP,6,Advanced practice provider in hepatology
+PCP_IM,OTHER,1,Primary care / internal medicine
+NON_SPEC,OTHER,1,No listed specialty

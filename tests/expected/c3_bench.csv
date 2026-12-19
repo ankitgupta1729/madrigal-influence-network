@@ -1,0 +1,5 @@
+bench_rank,hco_id,uncovered_demand,score_after_picks
+2,H23,0,-0.1365030418
+1,H22,0,0.02917141288
+4,H24,0,-0.5158131589
+3,H9,0,-0.2570450676

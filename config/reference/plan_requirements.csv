@@ -1,0 +1,8 @@
+requirement,allowed_specialty
+Any specialist,GI
+Any specialist,HEP
+Any specialist,APP_GI
+Any specialist,APP_HEP
+GI or hepatologist prescribes,GI
+GI or hepatologist prescribes,HEP
+Hepatologist prescribes,HEP

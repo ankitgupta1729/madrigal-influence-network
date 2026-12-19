@@ -1,0 +1,25 @@
+hco_id,hco_name,metro,region,eligible,ineligible_reason,catchment_areas,demand,in_strength,ppr_reach,doctor_eigenvector,conversion,conversion_patients,overlap,access,community,reach
+H1,Lakeside Main Hospital,Lakeside,Northeast,False,already has a device,4,194,122,0.5778781858,0.0131583625,0.1639287799,107,1,0.6957512414,1,
+H2,Lakeside North Hospital,Lakeside,Northeast,True,,3,80,61,0.6150032062,0.01012442141,0.1105516403,105,0.1666666667,0.7148345154,1,-0.2177456169
+H3,Riverside Medical Center,Prairie City,Midwest,True,,1,61,82,0.6699064405,0.01455396786,0.1311434198,154,0.5,0.3511936816,3,0.6837060327
+H4,Oak Street Clinic,Lakeside,Northeast,False,capacity below minimum; lead time too long,4,139,33,0.6915627887,0.009489359667,0.1620337078,127,0.3333333333,0.706382446,1,
+H5,Hillcrest Liver Center,Lakeside,Northeast,False,already has a device,4,194,24,0,0.004862829391,0.1281343201,2,1,0.6957512414,1,
+H6,Pine Valley GI,Prairie City,Midwest,False,already has a device,2,97,74,0.7080154141,0.0136806647,0.1735888656,2,1,0.3837789362,3,
+H13,Beacon Endocrine Associates,Lakeside,Northeast,True,,0,0,38,0.7290347949,0.006566680554,0.1084213478,6,0,0,1,-0.2695960325
+H14,Quarry Hill Digestive Health,Lakeside,Northeast,True,,0,0,11,0.7876319206,0.00265545682,0.1409477521,0,0,0,1,-0.6588858494
+H15,Lakeshore Liver Institute,Prairie City,Midwest,False,already has a device; capacity below minimum,2,109,21,0,0.004471824356,0.1735888656,2,1,0.3743771799,3,
+H16,Westfield Family Medicine,Prairie City,Midwest,False,capacity below minimum,0,0,25,0.7596467817,0.00778841898,0.09091940057,55,0,0,3,
+H17,Northbrook Endocrinology,Prairie City,Midwest,False,lead time too long,2,77,45,0.7299808243,0.01147887551,0.1853444247,6,0.3333333333,0.3431991244,3,
+H18,Southgate Community Clinic,Prairie City,Midwest,False,not ready,1,61,12,0.7555588535,0.007638104265,0.2392402635,113,0.5,0.3511936816,3,
+H7,Prairie General Hospital,Prairie City,Midwest,False,lead time too long,1,49,56,0.6942432826,0.01009543563,0.1203983449,128,0.5,0.3308373892,3,
+H8,Bayview University Health,Bayview,West,False,capacity below minimum,2,74,109,0.6882737534,0.01079928453,0.1457276106,116,0,0.3306296947,2,
+H9,Golden Gate Digestive Care,Bayview,West,True,,0,0,28,0.777240807,0.005853888802,0.1409477521,0,0,0,2,-0.2218395767
+H10,Sunset Family Medicine,Bayview,West,True,,2,97,1,0.8140741407,0.01387702299,0.1329323953,99,0,0.2852134536,2,0.384855859
+H11,Harbor View Medical Group,Lakeside,Northeast,False,capacity below minimum; lead time too long,2,88,10,0.7615713069,0.005959315802,0.1255843648,98,0.2,0.6979773258,1,
+H12,Elm Park Family Practice,Lakeside,Northeast,False,not ready,0,0,1,0.7900146792,0.009029639956,0.1492354249,86,0,0,1,
+H19,Cedar Grove Medical Plaza,Prairie City,Midwest,False,capacity below minimum,1,52,41,0.7220005876,0.0121558497,0.1265516403,105,0,0.3832132007,3,
+H20,Mission Bay Liver Clinic,Bayview,West,False,already has a device; capacity below minimum,0,0,37,0.7689286579,0.008291895945,0.1409477521,0,0,0,2,
+H21,Twin Peaks Endocrine Group,Bayview,West,False,lead time too long,3,85,66,0.7642671814,0.01075793109,0.1662558584,15,0,0.3886501247,2,
+H22,Presidio Medical Center,Bayview,West,True,,2,97,80,0.6919524277,0.009356936682,0.1310217283,116,0,0.2852134536,2,0.2863761348
+H23,Marina Primary Care,Bayview,West,True,,2,97,0,0.85,0.008095736149,0.1319384761,62,0,0.2852134536,2,0.01010118155
+H24,Ocean Park Health Center,Bayview,West,True,,0,0,34,0.7032389174,0.01133391128,0.117618469,140,0,0,2,0.003027867383

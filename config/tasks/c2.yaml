@@ -1,0 +1,13 @@
+# C2 Velacur testing network. Test-type categories: reference/test_types.csv. Abbreviations: reference/abbreviations.csv.
+elastography_claim_codes: {PX: ["91200"]}   # claims codes comparable with device elastography tests
+nit_category: "NIT elastography"            # device-test category compared with claims (capture rate)
+unknown_category: "Unknown (flag for BR-06)"
+site_match:
+  threshold: 90                   # combined score accepted without review
+  review_band: 15                 # threshold - review_band <= score < threshold -> manual review
+  address_weight: 0.6             # combined = address_weight * address score + (1 - address_weight) * name score
+  min_name_score_for_exact_address: 50
+lag_windows_days: [90, 180]
+linked_doctors: ordering          # ordering | ordering+hco
+per: 100                          # "per 100 tests"
+exposure_warmup_months: 3         # peer exposure: skip the first months (nobody can be exposed yet)

@@ -1,0 +1,11 @@
+# Local development: a local Spark + Delta session and a folder that plays the role of OneLake.
+platform: local
+storage:
+  access: local                 # local | catalog | path
+  local_root: .lakehouse        # relative to the current working directory (the repo root when you use make)
+spark:
+  master: "local[4]"
+  conf:
+    spark.sql.shuffle.partitions: "8"
+    spark.ui.enabled: "false"
+    spark.ui.showConsoleProgress: "false"

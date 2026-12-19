@@ -1,0 +1,10 @@
+# Phase-1 network. On synthetic data the pipeline builds a stand-in with the same edge rules as the phase-1 pipeline
+# (consecutive doctors, weight and breadth filters). With real data set source: existing and point at the phase-1 tables.
+source: build                   # build | existing
+min_weight: 2                   # keep edge if weight >= min_weight ...
+min_breadth: 3                  # ... OR either doctor has >= min_breadth distinct counterparts
+max_hcp_per_patient: 100        # patients seen by more doctors are skipped
+damping: 0.85                   # PageRank damping
+edges_table: ""                 # only for source: existing
+influence_table: ""
+network: ""

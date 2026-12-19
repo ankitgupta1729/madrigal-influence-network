@@ -1,0 +1,97 @@
+# =====================================================================================================================
+# tables.yaml -- every table the pipeline reads or writes: layer, physical name, grain, and whether it holds
+# patient-level rows (internal = true: never exported, never shown outside the analytics team).
+# The code refers to tables by logical name "<layer>.<key>"; writing an undeclared table is an error.
+# docs/data-dictionary.md is generated from this file plus the real schemas (scripts/make_data_dictionary.py).
+# =====================================================================================================================
+bronze:
+  claims:                   {name: claims, grain: one row per claim event, internal: true, description: "Raw claims as received (strings)"}
+  hcp_demographics:         {name: hcp_demographics, grain: one row per doctor, description: "Doctor reference: specialty, location, reference parent, status"}
+  hco_reference:            {name: hco_reference, grain: one row per HCO, description: "Hospitals / clinics with system, address, ZIP"}
+  patients:                 {name: patients, grain: one row per patient, internal: true, description: "Patient dimension: birth year, home area, plan"}
+  velacur_device_tests:     {name: velacur_device_tests, grain: one row per device test, description: "Velacur device feed: site text, date, type, ordering NPI, patient area"}
+  areas:                    {name: areas, grain: one row per area, description: "ZIP-like areas with population and location"}
+  area_plan_lives:          {name: area_plan_lives, grain: one row per area and plan, description: "Covered lives by area and payer plan"}
+  market_access_plan_rules: {name: market_access_plan_rules, grain: one row per plan, region and period, description: "C4-01 Market Access specialist / test rules (effective-dated)"}
+  site_operations:          {name: site_operations, grain: one row per HCO, description: "Device operations: has device, ready, capacity, lead time"}
+silver:
+  claims:                   {name: claims, grain: one row per claim event, internal: true, description: "Typed claims with valid NPI and dates, de-duplicated"}
+  hcps:                     {name: hcps, grain: one row per doctor, description: "Typed doctors with specialty group"}
+  hcos:                     {name: hcos, grain: one row per HCO, description: "Typed HCO reference"}
+  patients:                 {name: patients, grain: one row per patient, internal: true, description: "Typed patients"}
+  device_tests:             {name: device_tests, grain: one row per device test, description: "Typed device tests"}
+  areas:                    {name: areas, grain: one row per area, description: "Typed areas"}
+  area_plan_lives:          {name: area_plan_lives, grain: one row per area and plan, description: "Typed lives"}
+  plan_rules:               {name: plan_rules, grain: one row per rule, description: "Typed Market Access plan rules (effective-dated)"}
+  site_ops:                 {name: site_ops, grain: one row per HCO, description: "Typed operations data"}
+  dq_issues:                {name: dq_issues, grain: one row per table and issue, description: "Rows dropped or flagged while building silver, with counts"}
+  m2a_episodes:             {name: m2a_episodes, grain: one row per patient, internal: true, description: "First date and doctor of each stage"}
+  m2a_stage_table:          {name: m2a_stage_table, grain: one row per patient and stage, internal: true, description: "M2a-03 handover to M3a"}
+  m3a_steps:                {name: m3a_steps, grain: one row per patient step, internal: true, description: "Consecutive stage pairs with from/to HCO and kind"}
+  c4_visits:                {name: c4_visits, grain: one row per relevant visit, internal: true, description: "Cleaned MASH-relevant visits in the C4 window"}
+  c4_links:                 {name: c4_links, grain: one row per doctor pair, description: "Shared-patient links with direction counts and evidence dates"}
+  c4_communities:           {name: c4_communities, grain: one row per doctor, description: "Leiden community of each doctor on the shared-patient network"}
+gold:
+  phase1_edges:             {name: phase1_edges, grain: one row per directed doctor pair, description: "Phase-1 referral edges (stand-in on synthetic data)"}
+  phase1_influence:         {name: phase1_influence, grain: one row per doctor, description: "Phase-1 degree, PageRank, eigenvector"}
+  m2a_definition_pack:      {name: m2a_definition_pack, grain: one row per stage code, description: "M2a-01 definition pack for sign-off"}
+  m2a_funnel_hcp_month:     {name: m2a_funnel_hcp_month, grain: one row per doctor and month, description: "Patients entering each stage, with suppressed display columns"}
+  m2a_conversion:           {name: m2a_conversion, grain: one row per stage pair and window, description: "Conversion on observed denominators with Wilson intervals"}
+  m2a_km:                   {name: m2a_km, grain: one row per stage pair and day, description: "Kaplan-Meier time to next stage"}
+  m2a_maturity:             {name: m2a_maturity, grain: one row per PageRank group and month, description: "Cohort (maturity) curves"}
+  m2a_maturity_bands:       {name: m2a_maturity_bands, grain: one row per group and month, description: "Bootstrap 95% bands"}
+  m2a_maturity_doctors:     {name: m2a_maturity_doctors, grain: one row per doctor, description: "Month 0 and PageRank group per tester doctor"}
+  m2a_stat_tests:           {name: m2a_stat_tests, grain: one row per test, description: "Log-rank and chi-square / Fisher results"}
+  m2a_reconciliation:       {name: m2a_reconciliation, grain: one row per step, description: "Claims read = kept + dropped"}
+  m3a_hcp_hco_map:          {name: m3a_hcp_hco_map, grain: one row per doctor, description: "BR-05 primary HCO, category and flags"}
+  m3a_bipartite_edges:      {name: m3a_bipartite_edges, grain: one row per doctor and HCO, description: "Claims and claim share"}
+  m3a_exceptions:           {name: m3a_exceptions, grain: one row per flagged doctor, description: "Exception list for review"}
+  m3a_mapping_reconciliation: {name: m3a_mapping_reconciliation, grain: one row per step, description: "Claims in = usable + excluded"}
+  m3a_flows:                {name: m3a_flows, grain: one row per from, to, stage pair, month and kind, description: "Handoff counts (no patient ids)"}
+  m3a_window_sensitivity:   {name: m3a_window_sensitivity, grain: one row per window, description: "Handoffs, stays, unknown, dropped by window"}
+  m3a_matrix:               {name: m3a_matrix, grain: one row per from and to HCO, description: "Flow matrix (long format)"}
+  m3a_hco_scores:           {name: m3a_hco_scores, grain: one row per HCO, description: "Strength, retention, HHI, PageRank, betweenness, community"}
+  m3a_system_rollup:        {name: m3a_system_rollup, grain: one row per from and to system, description: "Flows rolled up to health systems"}
+  m3a_funnel_by_category:   {name: m3a_funnel_by_category, grain: one row per doctor category, description: "M2a funnel split by BR-05 category"}
+  m3a_stat_tests:           {name: m3a_stat_tests, grain: one row per test, description: "Modularity permutation test, reference-match Wilson interval"}
+  m3a_rank_stability:       {name: m3a_rank_stability, grain: one row per HCO, description: "Bootstrap 5th-95th percentile PageRank rank"}
+  m3a_for_c3:               {name: m3a_for_c3, grain: one row per HCO, description: "M3a-04 handover to C3"}
+  m3a_ppr:                  {name: m3a_ppr, grain: one row per source and target HCO, description: "Personalised PageRank"}
+  c2_test_profile:          {name: c2_test_profile, grain: one row per category, type, device and month, description: "C2-01.1 test profile"}
+  c2_site_resolution:       {name: c2_site_resolution, grain: one row per device site, description: "Entity resolution of device sites to HCOs"}
+  c2_capture:               {name: c2_capture, grain: one row per device and month, description: "Capture rate"}
+  c2_capture_by_site:       {name: c2_capture_by_site, grain: one row per device, description: "Capture rate over the whole period"}
+  c2_site_stats:            {name: c2_site_stats, grain: one row per device, description: "Capture Wilson interval and starts per 100 with Poisson interval"}
+  c2_lagged:                {name: c2_lagged, grain: one row per device and month, description: "Diagnoses / starts at linked doctors within 90 / 180 days"}
+  c2_new_repeat:            {name: c2_new_repeat, grain: one row per month, description: "New and repeat testers"}
+  c2_site_new_repeat:       {name: c2_site_new_repeat, grain: one row per device and month, description: "New and repeat testers by site"}
+  c2_centrality:            {name: c2_centrality, grain: one row per group, description: "Testers vs non-testers centrality"}
+  c2_peer_exposure:         {name: c2_peer_exposure, grain: one row per exposure group, description: "Starting to test by peer exposure"}
+  c2_peer_exposure_by_month: {name: c2_peer_exposure_by_month, grain: one row per month and exposure group, description: "Same, by month"}
+  c2_stat_tests:            {name: c2_stat_tests, grain: one row per test, description: "Mann-Whitney U and chi-square / Fisher"}
+  c2_to_c3_site_month:      {name: c2_to_c3_site_month, grain: one row per device and month, description: "C2-04 handover to C3"}
+  c2_to_c3_area_month:      {name: c2_to_c3_area_month, grain: one row per area and month, description: "Device tests by patient area (C3 demand)"}
+  c4_plan_rules:            {name: c4_plan_rules, grain: one row per rule, description: "C4-01 plan rules with in_force"}
+  c4_observed_links:        {name: c4_observed_links, grain: one row per endo and GI/Hep pair, description: "Observed links with disparity test, backbone flag, evidence"}
+  c4_partner_hubs:          {name: c4_partner_hubs, grain: one row per GI/Hep hub, description: "List (a): ranked partner hubs"}
+  c4_endo_hubs:             {name: c4_endo_hubs, grain: one row per endo on the backbone, description: "Endo senders ranked by HITS hub score"}
+  c4_endo_status:           {name: c4_endo_status, grain: one row per endo, description: "partnered / weak / isolate / low_volume"}
+  c4_endo_gaps:             {name: c4_endo_gaps, grain: one row per gap endo, description: "List (b): unpartnered and weak-tie endos"}
+  c4_candidate_partners:    {name: c4_candidate_partners, grain: one row per suggestion, description: "List (c): inferred partner suggestions with evidence"}
+  c4_candidates_excluded:   {name: c4_candidates_excluded, grain: one row per removed candidate, description: "Candidates removed by plan rules"}
+  c4_sensitivity:           {name: c4_sensitivity, grain: one row per threshold combination, description: "Counts across alpha, weak tie and minimum"}
+  c4_backtest:              {name: c4_backtest, grain: one row per score, description: "Time-split AUC and precision@3"}
+  c4_multiple_testing:      {name: c4_multiple_testing, grain: one row, description: "Disparity tests vs links kept"}
+  c4_visit_reconciliation:  {name: c4_visit_reconciliation, grain: one row per step, description: "Visits read = kept + dropped"}
+  c3_site_factors:          {name: c3_site_factors, grain: one row per HCO, description: "Eligibility and the five factors"}
+  c3_catchments:            {name: c3_catchments, grain: one row per HCO and area, description: "Areas inside each catchment"}
+  c3_area_demand:           {name: c3_area_demand, grain: one row per area, description: "Liver tests in the demand window"}
+  c3_ranked:                {name: c3_ranked, grain: one row per eligible site, description: "z-scores, contributions, composite"}
+  c3_picks:                 {name: c3_picks, grain: one row per pick, description: "Greedy picks with new demand covered"}
+  c3_bench:                 {name: c3_bench, grain: one row per bench site, description: "Alternates"}
+  c3_swap_check:            {name: c3_swap_check, grain: one row per improving swap, description: "Swaps that would cover more demand"}
+  c3_pick_stability:        {name: c3_pick_stability, grain: one row per eligible site, description: "Pick probability under resampled demand"}
+  c3_weight_sensitivity:    {name: c3_weight_sensitivity, grain: one row per changed weight, description: "Picks and Spearman vs proposed"}
+  c3_decision_log:          {name: c3_decision_log, grain: one row per pick, description: "Cycle decision-log template"}
+  ops_run_log:              {name: ops_run_log, grain: one row per notebook run, description: "Run audit: status, timings, summary"}
+  ops_run_checks:           {name: ops_run_checks, grain: one row per check per run, description: "Every recorded check (PASS / FAIL)"}

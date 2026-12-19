@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renewal"
+version = "1.0.0"
+description = "Madrigal renewal analytics (M2a, M3a, C2, C4, C3) for Microsoft Fabric: medallion Delta tables, PySpark + pandas, synthetic data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# Everything below is already in the Fabric Spark runtime 1.3, except the optional extras.
+dependencies = [
+  "pandas>=1.5",
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "networkx>=2.8",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+leiden = ["python-igraph>=0.10", "leidenalg>=0.10"]
+local = ["pyspark==3.5.*", "delta-spark==3.2.1", "setuptools>=68"]
+dev = [
+  "pytest>=8", "pytest-cov>=5", "ruff>=0.5", "papermill>=2.5", "nbformat>=5.9", "nbclient>=0.10",
+  "ipykernel>=6.29", "build>=1.2", "lifelines>=0.27", "rapidfuzz>=3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+renewal = ["_bundled_config/**/*.yaml", "_bundled_config/**/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "spark: needs a local Spark + Delta session (slower)",
+  "notebooks: executes every notebook end to end on local Delta tables (slowest)",
+]
+filterwarnings = [
+  "ignore:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning",
+  "ignore::DeprecationWarning:pyspark.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks", "build", ".lakehouse", ".runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP007", "B905"]

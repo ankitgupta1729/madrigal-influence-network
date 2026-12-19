@@ -1,0 +1,12 @@
+hcp_npi,full_name,madrigal_specialty,metro,region,primary_hco,relevant_patients,gi_links,strongest_shared,strongest_partner,backbone_partners,status,n_candidates,strongest_partner_name,relevant_patients_display
+1000100192,Dr. Jamal Novak,ENDO,Lakeside,Northeast,H1,24,0,0,,0,isolate,2,,24
+1000100200,Dr. Noah Ortiz,ENDO,Lakeside,Northeast,H2,22,0,0,,0,isolate,2,,22
+1000100515,Dr. Wei Rao,ENDO,Prairie City,Midwest,H18,27,1,2,1000100366,0,weak,2,Dr. Tara Okafor,27
+1000100523,Dr. Hiro Okafor,ENDO,Prairie City,Midwest,H19,36,1,1,1000100366,0,weak,2,Dr. Tara Okafor,36
+1000100853,Dr. Yusuf Walsh,ENDO,Bayview,West,H21,31,1,1,1000100721,0,weak,3,Dr. Olga Reyes,31
+1000100861,Dr. Wei Ito,ENDO,Bayview,West,H22,27,0,0,,0,isolate,3,,27
+1000100879,Dr. Elena Chen,ENDO,Bayview,West,H24,26,0,0,,0,isolate,1,,26
+1000100176,Dr. Jamal Fischer,ENDO,Lakeside,Northeast,H11,22,1,1,1000100036,0,weak,2,Dr. Grace Moreau,22
+1000100184,Dr. Sanjay Ortiz,ENDO,Lakeside,Northeast,H13,25,2,1,1000100010,0,weak,1,Dr. Olga Okafor,25
+1000100531,Dr. Olga Brown,ENDO,Prairie City,Midwest,H3,22,0,0,,0,isolate,2,,22
+1000100846,Dr. Quinn Larsen,ENDO,Bayview,West,H8,34,1,2,1000100689,0,weak,2,Dr. Farid Tanaka,34

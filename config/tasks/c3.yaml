@@ -1,0 +1,17 @@
+# C3 fixed device placement. Weights and eligibility are PROPOSED (C3-01).
+catchment_km: 15                  # stand-in for a drive-time isochrone (real metros ~25-35 km; synthetic metros are compact)
+demand_window_days: 180
+demand_stage: T                   # claims liver tests = codes of this stage in reference/stage_codes.csv
+weights: {demand: 0.30, reach: 0.25, conversion: 0.20, overlap: -0.15, access: 0.10}
+n_pick: 5                         # devices per cycle: 10 in production (SOW 3); 5 on the 24-HCO synthetic world
+n_bench: 4
+conversion_window_days: 180
+conversion_shrink_patients: 20    # empirical-Bayes shrinkage toward the overall rate
+max_lead_time_weeks: 6
+min_capacity_tests_per_week: 10
+min_new_demand: 1                 # a site that would cover no NEW demand is never picked (it can be bench)
+max_per_community: 2              # spread across Leiden communities
+accepted_test_phrase: "Velacur accepted"
+bootstrap_runs: 300               # pick probability under Poisson-resampled demand
+bootstrap_seed: 5
+weight_sensitivity_step: 0.10

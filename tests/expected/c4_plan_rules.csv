@@ -1,0 +1,10 @@
+plan,region,requirement,test_acceptance,source,effective_from,effective_to,in_force
+Meridian Medicare Advantage,Midwest,Hepatologist prescribes,FIB-4 + elastography,Market Access (synthetic),2026-01-01,,True
+Atlas Commercial PPO,Midwest,Any specialist,Velacur accepted,Market Access (synthetic),2026-01-01,,True
+Harbor Medicaid,West,Hepatologist prescribes,Biopsy or elastography,Market Access (synthetic),2026-01-01,,True
+Atlas Commercial PPO,West,Hepatologist prescribes,Velacur accepted,Market Access (synthetic),2027-03-01,,False
+Atlas Commercial PPO,Northeast,GI or hepatologist prescribes,Velacur accepted,Market Access (synthetic),2026-01-01,,True
+Summit HMO,Northeast,Any specialist,FIB-4 + elastography,Market Access (synthetic),2026-01-01,,True
+Harbor Medicaid,Northeast,Any specialist,Velacur accepted,Market Access (synthetic),2026-01-01,,True
+Summit HMO,West,GI or hepatologist prescribes,Velacur accepted,Market Access (synthetic),2026-01-01,,True
+Harbor Medicaid,Midwest,Hepatologist prescribes,Biopsy only,Market Access (synthetic),2024-01-01,2025-12-31,False

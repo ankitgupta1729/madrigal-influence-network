@@ -1,0 +1,93 @@
+task,step,check,result,detail,run_id,checked_at,as_of_date
+m2a,m2a_02_episodes_funnel,funnel total = episodes reaching stage R,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,Rezdiffra patients are a subset of treated patients (BR-02),PASS,0 exceptions,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,no excluded patient (exclusion code or under age) remains in the episodes,PASS,"68 by code, 8 under age",renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+c3,c3_02_placement_engine,03 every pick adds new demand (min_new_demand),PASS,3 of 5 slots filled -- stopped early: no other site adds new demand,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c3,c3_02_placement_engine,"03 picks are eligible, distinct and within the cap",PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,7 PageRank and HITS authority each add up to 1,PASS,PageRank 1.000000000000 · authority 1.000000000000,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,12 observed links all have shared patients and evidence dates,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01-5 claims-based primary matches reference parent (quality signal),PASS,93.5% match (target 80%) -> ok,renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01 every doctor in the M2a episodes has a map row,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+c2,c2_01_profile_capture,"01.1 every test has a category (unknown types flagged, not dropped)",PASS,"1941 tests, 16 unknown type",renewal_20261130_20261219T185029Z,2026-12-19T18:52:23.448951+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01-2 single + multi + unaffiliated = rows,PASS,"{'single': 67, 'multi': 32, 'unaffiliated': 1}",renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01-3 claims in = used + excluded,PASS,9507 = 6591 + 2916,renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+c4,c4_03_gaps_candidates,8 no suggestion repeats an observed link (inferred kept separate),PASS,22 suggestions,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c4,c4_03_gaps_candidates,9 every suggestion has network evidence and is labelled 'inferred',PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c4,c4_04_evidence_pack,small cells suppressed in gold.c4_observed_links.shared_display (< 11),PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+c4,c4_04_evidence_pack,small cells suppressed in gold.c4_partner_hubs.in_strength_display (< 11),PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.area_plan_lives written,PASS,126 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.market_access_plan_rules written,PASS,9 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.site_operations written,PASS,24 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+c4,c4_04_evidence_pack,small cells suppressed in gold.c4_endo_gaps.relevant_patients_display (< 11),PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+c4,c4_04_evidence_pack,observed and inferred are labelled apart,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+c3,c3_02_placement_engine,03 pick probabilities between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c3,c3_02_placement_engine,03 uncovered demand added in each round (informational),PASS,"rounds: 97, 61, 80",renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+m3a,m3a_02_handoffs,02 every step is counted once (handoff + stay + unknown + dropped = steps),PASS,2577 steps,renewal_20261130_20261219T185029Z,2026-12-19T18:52:01.715702+00:00,2026-11-30
+m2a,m2a_04_maturity_stats,doctors observed never increase with months since first test (right-censoring),PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:44.261422+00:00,2026-11-30
+c2,c2_01_profile_capture,01 every device site is matched or on the review list,PASS,"5 matched, 1 to review",renewal_20261130_20261219T185029Z,2026-12-19T18:52:23.448951+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.velacur_device_tests written,PASS,1948 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.areas written,PASS,42 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,1 visits read = kept + dropped (every row accounted for),PASS,9507 = 6239 + 3268,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.claims written,PASS,9507 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.hcp_demographics written,PASS,100 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.hco_reference written,PASS,24 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+platform,nb_00_generate_synthetic_bronze,bronze.patients written,PASS,2609 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:50:48.451499+00:00,2026-11-30
+c3,c3_02_placement_engine,03 weights: absolute values add up to 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c3,c3_02_placement_engine,03 z-scores have mean 0 across eligible sites,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c4,c4_03_gaps_candidates,"10 suggestions respect distance, top-k and plan rules",PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c4,c4_03_gaps_candidates,11 suggestions only for gap endos,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c4,c4_04_evidence_pack,suggestions never repeat an observed link,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+c4,c4_04_evidence_pack,sensitivity grid reproduces the chosen settings,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,3 subnetwork links are endo -> GI/Hep only,PASS,128 links,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,4 no self-links or duplicate pairs,PASS,560 links,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+platform,nb_01_bronze_to_silver,silver.patients has unique keys,PASS,2609 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:51:10.994849+00:00,2026-11-30
+platform,nb_01_bronze_to_silver,every doctor has a specialty,PASS,0 missing,renewal_20261130_20261219T185029Z,2026-12-19T18:51:10.994849+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,one stage row per patient and stage,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,funnel total = episodes reaching stage T,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,5 backbone is a subset of the subnetwork,PASS,15 of 128 kept,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+c4,c4_02_subnetwork_hubs,6 hub in-strength = backbone patients,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:59.138924+00:00,2026-11-30
+m2a,m2a_01_definitions,every stage in stage_order has at least one code,PASS,"['D', 'R', 'T', 'Tx']",renewal_20261130_20261219T185029Z,2026-12-19T18:51:19.029039+00:00,2026-11-30
+c4,c4_03_gaps_candidates,13 gap rules hold,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c4,c4_03_gaps_candidates,backtest scored pairs and found later links,PASS,"893 pairs, 25 linked later",renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,funnel total = episodes reaching stage D,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,funnel total = episodes reaching stage Tx,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+c3,c3_02_placement_engine,03 community spread respected,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c3,c3_02_placement_engine,03 bench does not repeat a pick,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:44.172261+00:00,2026-11-30
+c4,c4_01_plan_rules,01 at most one live rule per plan and region,PASS,7 of 9 rules in force,renewal_20261130_20261219T185029Z,2026-12-19T18:52:43.738206+00:00,2026-11-30
+c3,c3_01_factors_eligibility,02 every HCO is either eligible or has a written reason,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:34.405790+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,claims read = kept + dropped,PASS,9507 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+m2a,m2a_02_episodes_funnel,one episode row per patient,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:33.852516+00:00,2026-11-30
+platform,nb_01_bronze_to_silver,silver.claims keeps every readable claim,PASS,9507 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:51:10.994849+00:00,2026-11-30
+c3,c3_01_factors_eligibility,02 at least n_pick eligible sites,PASS,9 eligible of 24,renewal_20261130_20261219T185029Z,2026-12-19T18:53:34.405790+00:00,2026-11-30
+c2,c2_02_conversion,02 only months with a full follow-up window carry a rate,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:29.238915+00:00,2026-11-30
+m2a,m2a_04_maturity_stats,every tester doctor has a PageRank group,PASS,75 doctors,renewal_20261130_20261219T185029Z,2026-12-19T18:51:44.261422+00:00,2026-11-30
+c3,c3_01_factors_eligibility,01 factor values are finite for eligible sites,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:34.405790+00:00,2026-11-30
+c4,c4_04_evidence_pack,no published table carries patient-level columns,PASS,none,renewal_20261130_20261219T185029Z,2026-12-19T18:53:24.696186+00:00,2026-11-30
+m3a,m3a_04_handover_c3,04 personalised PageRank from each HCO adds up to 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:14.298834+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01-1 valid doctors in = rows out,PASS,"100 in, 100 out",renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+c4,c4_03_gaps_candidates,2 every endo has exactly one status row,PASS,42 endos,renewal_20261130_20261219T185029Z,2026-12-19T18:53:18.875535+00:00,2026-11-30
+c3,c3_01_factors_eligibility,01 conversion is a rate between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:53:34.405790+00:00,2026-11-30
+c4,c4_01_plan_rules,01 every requirement maps to allowed specialties,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:43.738206+00:00,2026-11-30
+m2a,m2a_01_definitions,no code is both a stage code and an exclusion,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:19.029039+00:00,2026-11-30
+m3a,m3a_01_hcp_hco_mapping,01-4 each doctor's shares add up to 100%,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:55.028365+00:00,2026-11-30
+c2,c2_01_profile_capture,01.2 capture rate is claims / device tests,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:23.448951+00:00,2026-11-30
+platform,nb_01_bronze_to_silver,silver.hcps has unique keys,PASS,100 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:51:10.994849+00:00,2026-11-30
+platform,nb_01_bronze_to_silver,silver.hcos has unique keys,PASS,24 rows,renewal_20261130_20261219T185029Z,2026-12-19T18:51:10.994849+00:00,2026-11-30
+m2a,m2a_03_conversion_survival,Kaplan-Meier curves never go down,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:37.886062+00:00,2026-11-30
+m2a,m2a_03_conversion_survival,Wilson interval contains the rate,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:37.886062+00:00,2026-11-30
+m2a,m2a_03_conversion_survival,conversion rates between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:37.886062+00:00,2026-11-30
+platform,nb_02_phase1_network,phase-1 scores present,PASS,96 doctors,renewal_20261130_20261219T185029Z,2026-12-19T18:51:17.218565+00:00,2026-11-30
+c2,c2_03_adoption,03 new + repeat testers = testers each month,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:37.557458+00:00,2026-11-30
+platform,nb_02_phase1_network,phase-1 edges present,PASS,633 edges,renewal_20261130_20261219T185029Z,2026-12-19T18:51:17.218565+00:00,2026-11-30
+c2,c2_04_handover_c3,04 handover table has no patient IDs,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:41.532209+00:00,2026-11-30
+m3a,m3a_03_hco_graph,03 matrix total = stays + handoffs,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:10.521183+00:00,2026-11-30
+m3a,m3a_03_hco_graph,03 community method recorded,PASS,leiden,renewal_20261130_20261219T185029Z,2026-12-19T18:52:10.521183+00:00,2026-11-30
+m3a,m3a_02_handoffs,02 flow table holds no patient IDs,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:01.715702+00:00,2026-11-30
+platform,nb_02_phase1_network,PageRank adds up to 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:17.218565+00:00,2026-11-30
+c2,c2_04_handover_c3,04 one row per site and month,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:41.532209+00:00,2026-11-30
+m3a,m3a_04_handover_c3,04 one handover row per HCO,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:14.298834+00:00,2026-11-30
+m2a,m2a_04_maturity_stats,p-values between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:51:44.261422+00:00,2026-11-30
+m3a,m3a_03_hco_graph,03 retention between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:10.521183+00:00,2026-11-30
+c2,c2_02_conversion,02 rates are non-negative,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:29.238915+00:00,2026-11-30
+c2,c2_03_adoption,03 p-values between 0 and 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:37.557458+00:00,2026-11-30
+m3a,m3a_03_hco_graph,03 PageRank adds up to 1,PASS,,renewal_20261130_20261219T185029Z,2026-12-19T18:52:10.521183+00:00,2026-11-30

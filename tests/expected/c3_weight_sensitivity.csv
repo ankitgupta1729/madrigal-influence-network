@@ -1,0 +1,6 @@
+changed_factor,weights,picks,same_as_base,of,spearman_vs_base
+overlap,"{""demand"": 0.2727, ""reach"": 0.2273, ""conversion"": 0.1818, ""overlap"": -0.2273, ""access"": 0.0909}",H10 H3 H2,3,3,1
+access,"{""demand"": 0.2727, ""reach"": 0.2273, ""conversion"": 0.1818, ""overlap"": -0.1364, ""access"": 0.1818}",H10 H3 H2,3,3,1
+conversion,"{""demand"": 0.2727, ""reach"": 0.2273, ""conversion"": 0.2727, ""overlap"": -0.1364, ""access"": 0.0909}",H10 H3 H2,3,3,0.9666666667
+demand,"{""demand"": 0.3636, ""reach"": 0.2273, ""conversion"": 0.1818, ""overlap"": -0.1364, ""access"": 0.0909}",H10 H3 H2,3,3,1
+reach,"{""demand"": 0.2727, ""reach"": 0.3182, ""conversion"": 0.1818, ""overlap"": -0.1364, ""access"": 0.0909}",H10 H3 H2,3,3,1

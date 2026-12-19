@@ -1,0 +1,101 @@
+hcp_npi,full_name,madrigal_specialty,metro,region,state,latitude,longitude,primary_parent_vid,status
+1000100010,Dr. Olga Okafor,HEP,Lakeside,Northeast,MA,42.3297,-71.0409,H1,Active
+1000100028,Dr. Carla Ito,GI,Lakeside,Northeast,MA,42.4817,-70.9145,H2,Active
+1000100036,Dr. Grace Moreau,GI,Lakeside,Northeast,MA,42.2957,-70.9446,H5,Active
+1000100044,Dr. Umar Mensah,HEP,Lakeside,Northeast,MA,42.4384,-71.3205,H14,Active
+1000100051,Dr. Tara Brown,GI,Lakeside,Northeast,MA,42.2843,-70.9781,H1,Active
+1000100069,Dr. Farid Mensah,APP_GI,Lakeside,Northeast,MA,42.4804,-70.8886,H2,Active
+1000100077,Dr. Kavya Brown,APP_HEP,Lakeside,Northeast,MA,42.2508,-70.9448,H5,Active
+1000100085,Dr. Ben Singh,GI,Lakeside,Northeast,MA,42.4109,-71.3238,H14,Active
+1000100093,Dr. Tara Larsen,ENDO,Lakeside,Northeast,MA,42.3023,-71.0576,H1,Active
+1000100101,Dr. Farid Haddad,ENDO,Lakeside,Northeast,MA,42.5106,-70.865,H2,Active
+1000100119,Dr. Carla Brown,ENDO,Lakeside,Northeast,MA,42.476,-71.0205,H4,Active
+1000100127,Dr. Kavya Kowalski,ENDO,Lakeside,Northeast,MA,42.1919,-70.9779,H2,Active
+1000100135,Dr. Farid Silva,ENDO,Lakeside,Northeast,MA,42.3407,-71.2933,H13,Active
+1000100143,Dr. Farid Ito,ENDO,Lakeside,Northeast,MA,42.2904,-71.0679,H1,Active
+1000100150,Dr. Dev Haddad,ENDO,Lakeside,Northeast,MA,42.4898,-70.9019,H2,Active
+1000100168,Dr. Quinn Walsh,APP_ENDO,Lakeside,Northeast,MA,42.5097,-70.9658,H4,Active
+1000100176,Dr. Jamal Fischer,ENDO,Lakeside,Northeast,MA,42.1948,-71.0145,H11,Active
+1000100184,Dr. Sanjay Ortiz,ENDO,Lakeside,Northeast,MA,42.3333,-71.3415,H13,Active
+1000100192,Dr. Jamal Novak,ENDO,Lakeside,Northeast,MA,42.2857,-70.9642,H1,Active
+1000100200,Dr. Noah Ortiz,ENDO,Lakeside,Northeast,MA,42.4756,-70.8933,H2,Active
+1000100218,Dr. Quinn Moreau,APP_ENDO,Lakeside,Northeast,MA,42.4668,-70.99,H4,Active
+1000100226,Dr. Kavya Singh,ENDO,Lakeside,Northeast,MA,42.1917,-71.0922,H11,Active
+1000100234,Dr. Ines Reyes,NON_SPEC,Lakeside,Northeast,MA,42.3259,-71.0717,H1,Active
+1000100242,Dr. Zoe Walsh,PCP_IM,Lakeside,Northeast,MA,42.4661,-70.8897,H2,Inactive
+1000100259,Dr. Ben Walsh,PCP_IM,Lakeside,Northeast,MA,42.4625,-70.9751,H4,Active
+1000100267,Dr. Pavel Mensah,NON_SPEC,Lakeside,Northeast,MA,42.1497,-71.0188,H11,Active
+1000100275,Dr. Sanjay Haddad,PCP_IM,Lakeside,Northeast,MA,42.3078,-71.2487,,Active
+1000100283,Dr. Umar Rao,PCP_IM,Lakeside,Northeast,MA,42.2728,-71.0181,H1,Active
+1000100291,Dr. Noah Walsh,NON_SPEC,Lakeside,Northeast,MA,42.5185,-70.865,H2,Active
+1000100309,Dr. Wei Ortiz,PCP_IM,Lakeside,Northeast,MA,42.4776,-70.9518,H4,Active
+1000100317,Dr. Vera Kowalski,PCP_IM,Lakeside,Northeast,MA,42.1405,-71.029,H11,Active
+1000100325,Dr. Yusuf Singh,NON_SPEC,Lakeside,Northeast,MA,42.3449,-71.2831,H12,Active
+1000100333,Dr. Rosa Chen,PCP_IM,Lakeside,Northeast,MA,42.3291,-71.0558,H1,Active
+1000100341,Dr. Yusuf Mensah,NON_SPEC,Lakeside,Northeast,MA,42.2908,-71.0243,,Active
+1000100358,Dr. Jamal Patel,HEP,Prairie City,Midwest,IL,41.9894,-87.7549,H3,Active
+1000100366,Dr. Tara Okafor,GI,Prairie City,Midwest,IL,41.7665,-87.7093,H6,Active
+1000100374,Dr. Yusuf Haddad,GI,Prairie City,Midwest,IL,41.7209,-87.6482,H7,Active
+1000100382,Dr. Sanjay Khan,HEP,Prairie City,Midwest,IL,41.9131,-87.7734,H15,Active
+1000100390,Dr. Hiro Ortiz,GI,Prairie City,Midwest,IL,41.9943,-87.7651,H3,Active
+1000100408,Dr. Jamal Okafor,APP_GI,Prairie City,Midwest,IL,41.7372,-87.6701,H6,Active
+1000100416,Dr. Ines Fischer,APP_HEP,Prairie City,Midwest,IL,41.734,-87.6796,H7,Active
+1000100424,Dr. Kavya Varga,GI,Prairie City,Midwest,IL,41.9549,-87.7677,H15,Active
+1000100432,Dr. Zoe Chen,ENDO,Prairie City,Midwest,IL,41.9835,-87.7726,H3,Active
+1000100440,Dr. Tara Haddad,ENDO,Prairie City,Midwest,IL,41.7175,-87.6432,H7,Active
+1000100457,Dr. Farid Rao,ENDO,Prairie City,Midwest,IL,41.986,-87.5179,H17,Active
+1000100465,Dr. Maya Silva,ENDO,Prairie City,Midwest,IL,41.9202,-87.8801,H3,Active
+1000100473,Dr. Pavel Rao,ENDO,Prairie City,Midwest,IL,41.7668,-87.8147,H19,Active
+1000100481,Dr. Kavya Fischer,ENDO,Prairie City,Midwest,IL,41.9843,-87.749,H3,Active
+1000100499,Dr. Tara Reyes,ENDO,Prairie City,Midwest,IL,41.6862,-87.6776,H7,Active
+1000100507,Dr. Grace Reyes,APP_ENDO,Prairie City,Midwest,IL,41.9494,-87.5093,H17,Active
+1000100515,Dr. Wei Rao,ENDO,Prairie City,Midwest,IL,41.9619,-87.8131,H18,Active
+1000100523,Dr. Hiro Okafor,ENDO,Prairie City,Midwest,IL,41.7676,-87.7622,H19,Active
+1000100531,Dr. Olga Brown,ENDO,Prairie City,Midwest,IL,41.9842,-87.7375,H3,Active
+1000100549,Dr. Jamal Khan,ENDO,Prairie City,Midwest,IL,41.6903,-87.6937,H7,Active
+1000100556,Dr. Elena Larsen,APP_ENDO,Prairie City,Midwest,IL,41.9199,-87.5728,H17,Active
+1000100564,Dr. Wei Haddad,ENDO,Prairie City,Midwest,IL,41.9409,-87.8893,H18,Active
+1000100572,Dr. Hiro Lee,NON_SPEC,Prairie City,Midwest,IL,42.021,-87.6956,H3,Active
+1000100580,Dr. Asha Mensah,PCP_IM,Prairie City,Midwest,IL,41.6966,-87.6238,H7,Inactive
+1000100598,Dr. Ben Haddad,PCP_IM,Prairie City,Midwest,IL,41.778,-87.4358,H16,Active
+1000100606,Dr. Carla Haddad,NON_SPEC,Prairie City,Midwest,IL,41.9226,-87.9017,H18,Active
+1000100614,Dr. Liam Larsen,PCP_IM,Prairie City,Midwest,IL,41.8055,-87.7859,,Active
+1000100622,Dr. Wei Fischer,PCP_IM,Prairie City,Midwest,IL,41.9662,-87.7217,H3,Active
+1000100630,Dr. Farid Chen,NON_SPEC,Prairie City,Midwest,IL,41.6662,-87.692,H7,Active
+1000100648,Dr. Pavel Silva,PCP_IM,Prairie City,Midwest,IL,41.7397,-87.4266,H16,Active
+1000100655,Dr. Quinn Ito,PCP_IM,Prairie City,Midwest,IL,41.9779,-87.8707,H18,Active
+1000100663,Dr. Quinn Rao,NON_SPEC,Prairie City,Midwest,IL,41.7362,-87.7602,H19,Active
+1000100671,Dr. Noah Singh,PCP_IM,Prairie City,Midwest,IL,42.0326,-87.7511,H3,Active
+1000100689,Dr. Farid Tanaka,HEP,Bayview,West,CA,37.869,-122.271,H8,Active
+1000100697,Dr. Grace Larsen,GI,Bayview,West,CA,37.744,-122.2111,H9,Active
+1000100705,Dr. Wei Singh,GI,Bayview,West,CA,37.8762,-122.6011,H20,Active
+1000100713,Dr. Elena Ortiz,HEP,Bayview,West,CA,37.8823,-122.4226,H22,Active
+1000100721,Dr. Olga Reyes,GI,Bayview,West,CA,37.8539,-122.2624,H8,Active
+1000100739,Dr. Sanjay Larsen,APP_GI,Bayview,West,CA,37.7173,-122.2068,H9,Active
+1000100747,Dr. Farid Patel,APP_HEP,Bayview,West,CA,37.9003,-122.5806,H20,Active
+1000100754,Dr. Kavya Gomez,GI,Bayview,West,CA,37.8852,-122.4033,H22,Active
+1000100762,Dr. Pavel Reyes,ENDO,Bayview,West,CA,37.8037,-122.1985,H8,Active
+1000100770,Dr. Ximena Khan,ENDO,Bayview,West,CA,37.6363,-122.5663,H21,Active
+1000100788,Dr. Carla Mensah,ENDO,Bayview,West,CA,37.8936,-122.4366,H22,Active
+1000100796,Dr. Tara Duarte,ENDO,Bayview,West,CA,37.8413,-122.5924,H8,Active
+1000100804,Dr. Tara Moreau,ENDO,Bayview,West,CA,37.8397,-122.2636,H8,Active
+1000100812,Dr. Sanjay Varga,ENDO,Bayview,West,CA,37.6393,-122.576,H21,Active
+1000100820,Dr. Ximena Okafor,ENDO,Bayview,West,CA,37.8571,-122.4148,H22,Active
+1000100838,Dr. Grace Mensah,APP_ENDO,Bayview,West,CA,37.8477,-122.5195,H24,Active
+1000100846,Dr. Quinn Larsen,ENDO,Bayview,West,CA,37.8079,-122.2096,H8,Active
+1000100853,Dr. Yusuf Walsh,ENDO,Bayview,West,CA,37.6617,-122.5383,H21,Active
+1000100861,Dr. Wei Ito,ENDO,Bayview,West,CA,37.859,-122.4795,H22,Active
+1000100879,Dr. Elena Chen,ENDO,Bayview,West,CA,37.8299,-122.5757,H24,Active
+1000100887,Dr. Farid Singh,APP_ENDO,Bayview,West,CA,37.8662,-122.2694,H8,Active
+1000100895,Dr. Liam Walsh,ENDO,Bayview,West,CA,37.6231,-122.593,H21,Active
+1000100903,Dr. Dev Khan,NON_SPEC,Bayview,West,CA,37.8471,-122.2724,H8,Active
+1000100911,Dr. Farid Larsen,PCP_IM,Bayview,West,CA,37.929,-122.4063,H10,Inactive
+1000100929,Dr. Ines Brown,PCP_IM,Bayview,West,CA,37.8658,-122.4242,H22,Active
+1000100937,Dr. Hiro Larsen,NON_SPEC,Bayview,West,CA,37.8955,-122.4087,H23,Active
+1000100945,Dr. Elena Khan,PCP_IM,Bayview,West,CA,37.8455,-122.5631,,Active
+1000100952,Dr. Zoe Okafor,PCP_IM,Bayview,West,CA,37.858,-122.2471,H8,Active
+1000100960,Dr. Ben Ito,NON_SPEC,Bayview,West,CA,37.9006,-122.4468,H10,Active
+1000100978,Dr. Dev Walsh,PCP_IM,Bayview,West,CA,37.9051,-122.441,H22,Active
+1000100986,Dr. Tara Ito,PCP_IM,Bayview,West,CA,37.9544,-122.4724,H23,Active
+1000100994,Dr. Jamal Rao,NON_SPEC,Bayview,West,CA,37.8977,-122.5561,H24,Active
+1000101000,Dr. Ximena Varga,PCP_IM,Bayview,West,CA,37.8025,-122.2523,H8,Active

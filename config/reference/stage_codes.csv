@@ -1,0 +1,10 @@
+stage,code_type,code,description
+T,PX,91200,Liver elastography (includes Velacur)
+T,PX,76981,Shear-wave elastography
+T,LAB,FIB4,FIB-4 blood test
+D,DX,K75.81,MASH / NASH diagnosis
+Tx,RX,WEGOVY,GLP-1 therapy (BR-02)
+Tx,RX,OZEMPIC,GLP-1 therapy (BR-02)
+Tx,RX,REZDIFFRA,Rezdiffra counts as therapy (BR-02)
+R,RX,REZDIFFRA,Rezdiffra pharmacy claim
+R,SP,REZDIFFRA,Rezdiffra specialty-pharmacy dispense

@@ -1,0 +1,8 @@
+step,rows
+dropped: invalid NPI (excluded),2
+dropped: organisation NPI in the doctor column (moved to the HCO side),1
+dropped: NPI not in the reference table,0
+dropped: outside the 12-month lookback,2900
+dropped: facility not in the HCO list (kept as unknown),13
+usable claims,6591
+claims read,9507

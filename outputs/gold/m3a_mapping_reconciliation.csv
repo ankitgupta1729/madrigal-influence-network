@@ -1,0 +1,8 @@
+step,rows,as_of_date,run_id,code_list_version
+dropped: invalid NPI (excluded),2,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+dropped: organisation NPI in the doctor column (moved to the HCO side),1,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+dropped: NPI not in the reference table,0,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+dropped: outside the 12-month lookback,2900,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+dropped: facility not in the HCO list (kept as unknown),13,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+usable claims,6591,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+claims read,9507,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

@@ -1,0 +1,43 @@
+hcp_npi,reference_parent,n_claims,primary_hco,share_1,share_2,gap,hhi,category,shared,missing,uncertain,method,reason,status,confidence,as_of_date,run_id,code_list_version
+1000100788,H22,72,H22,0.5833333333,0.4166666667,0.1666666667,0.5138888889,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100796,H8,87,H24,0.9655172414,0.03448275862,0.9310344828,0.933412604,single,False,False,True,claims,Rule 2; differs from reference parent H8,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100804,H8,93,H8,0.5806451613,0.3870967742,0.1935483871,0.4880332986,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100812,H21,66,H21,0.6818181818,0.3181818182,0.3636363636,0.5661157025,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100853,H21,49,H21,0.6530612245,0.3469387755,0.306122449,0.5468554769,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100861,H22,50,H22,0.7,0.3,0.4,0.58,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100879,H24,44,H24,0.75,0.25,0.5,0.625,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100887,H8,17,H8,0.5294117647,0.4705882353,0.05882352941,0.5017301038,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100895,H21,17,H8,0.5294117647,0.4705882353,0.05882352941,0.5017301038,multi,True,False,True,claims,Rule 3: second share >= 25%; differs from reference parent H21,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100911,H10,113,H10,0.8672566372,0.1327433628,0.7345132743,0.7697548751,single,False,False,False,claims,Rule 2,Inactive,high,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100986,H23,44,H23,0.6590909091,0.3409090909,0.3181818182,0.5506198347,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000101000,H8,1,H8,,,,,single,False,False,True,reference,"Rule 1: 1 usable claims (< 5), reference parent used",Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100481,H3,90,H3,0.6888888889,0.2777777778,0.4111111111,0.552345679,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100507,H17,43,H16,0.511627907,0.4651162791,0.04651162791,0.4786371011,multi,True,False,True,claims,Rule 3: second share >= 25%; differs from reference parent H17,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100531,H3,47,H3,0.6595744681,0.3404255319,0.3191489362,0.5509280217,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100572,H3,70,H3,0.4285714286,0.2714285714,0.1571428571,0.3073469388,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100580,H7,119,H7,0.781512605,0.1344537815,0.6470588235,0.6359014194,single,False,False,False,claims,Rule 2,Inactive,high,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100606,H18,123,H18,0.6341463415,0.2601626016,0.3739837398,0.4809967612,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100630,H7,94,H7,0.4787234043,0.2978723404,0.1808510638,0.3433680398,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100671,H3,1,H3,,,,,single,False,False,True,reference,"Rule 1: 1 usable claims (< 5), reference parent used",Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100689,H8,205,H8,0.6682926829,0.3317073171,0.3365853659,0.5566448543,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100754,H22,31,H24,0.5483870968,0.4516129032,0.09677419355,0.5046826223,multi,True,False,True,claims,Rule 3: second share >= 25%; differs from reference parent H22,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100259,H4,98,H4,0.5510204082,0.1734693878,0.3775510204,0.3717201166,single,False,False,True,claims,Rule 5: catch-all (no clear majority),Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100275,,99,H12,0.4444444444,0.4141414141,0.0303030303,0.3890419345,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100325,H12,79,H12,0.4430379747,0.3417721519,0.1012658228,0.336324307,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100333,H1,2,H1,,,,,single,False,False,True,reference,"Rule 1: 2 usable claims (< 5), reference parent used",Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100341,,0,,,,,,unaffiliated,False,True,False,none,Rule 1: 0 usable claims and no reference parent,Active,none,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100358,H3,126,H3,0.6349206349,0.3650793651,0.2698412698,0.5364071555,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100382,H15,32,H15,0.65625,0.34375,0.3125,0.548828125,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100424,H15,24,H15,0.7083333333,0.2916666667,0.4166666667,0.5868055556,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100432,H3,70,H3,0.7,0.2857142857,0.4142857143,0.5718367347,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100465,H3,52,H18,0.9807692308,0.01923076923,0.9615384615,0.9622781065,single,False,False,True,claims,Rule 2; differs from reference parent H3,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100036,H5,34,H5,0.5588235294,0.4411764706,0.1176470588,0.5069204152,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100051,H1,20,H1,0.6,0.4,0.2,0.52,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100085,H14,21,H14,0.5238095238,0.4761904762,0.04761904762,0.5011337868,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100093,H1,59,H1,0.5254237288,0.4576271186,0.06779661017,0.4857799483,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100119,H4,73,H4,0.6438356164,0.3287671233,0.3150684932,0.5233627322,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100127,H2,93,H1,0.4946236559,0.4946236559,0,0.4894207423,multi,True,False,True,claims,Rule 3: second share >= 25%; Rule 6: exact tie; differs from reference parent H2,Active,low,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100176,H11,50,H11,0.5,0.48,0.02,0.4808,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100192,H1,44,H1,0.7045454545,0.2954545455,0.4090909091,0.583677686,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100200,H2,46,H2,0.5434782609,0.4347826087,0.1086956522,0.4848771267,multi,True,False,False,claims,Rule 3: second share >= 25%,Active,medium,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+1000100242,H2,126,H2,0.7777777778,0.1507936508,0.626984127,0.6327790375,single,False,False,False,claims,Rule 2,Inactive,high,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

@@ -1,0 +1,309 @@
+# =====================================================================================================================
+# notebook_specs.yaml -- the header text of every notebook (what / why / how / reads / writes / rules / methods).
+# scripts/generate_notebooks.py turns this file + config/orchestration.yaml into notebooks/<folder>/<name>.ipynb.
+# Edit the text here, then run `make notebooks`. tests/unit/test_notebooks_spec.py checks that every table listed
+# under reads / writes is declared in config/tables.yaml and that `writes` matches what the step really writes.
+# =====================================================================================================================
+nb_00_generate_synthetic_bronze:
+  title: "Platform 00 · Generate synthetic bronze tables"
+  what: Creates the nine bronze tables (claims, doctors, HCOs, patients, device tests, areas, lives, plan rules, site operations) from the seeded synthetic world.
+  why: Lets every notebook run end to end before real data access exists, with known answers to test against. Runs only when `input.mode = synthetic`; with real data the orchestrator skips it.
+  how:
+    - Build the synthetic world with a fixed seed (`input.synthetic_seed`), so every run is identical.
+    - Write every column as text plus `_source` and `_ingested_at`, like a raw landing zone.
+  reads: []
+  writes: [bronze.claims, bronze.hcp_demographics, bronze.hco_reference, bronze.patients, bronze.velacur_device_tests, bronze.areas, bronze.area_plan_lives, bronze.market_access_plan_rules, bronze.site_operations]
+  rules: [GR-04]
+  methods: []
+  preview: bronze.claims
+  docs: [docs/architecture.md, docs/data-dictionary.md]
+
+nb_01_bronze_to_silver:
+  title: "Platform 01 · Bronze to silver (types, NPI check, de-duplication)"
+  what: Types every column, flags invalid NPIs, removes exact duplicate claims, adds the specialty group and records every dropped or flagged row in `silver.dq_issues`.
+  why: Every task reads the same clean tables, so a data fix happens once and every task sees it. Dropped rows are counted, never silently lost.
+  how:
+    - Parse dates; drop unreadable dates (counted).
+    - "Check NPIs with the Luhn check digit (`npi_valid`): kept but flagged, each task decides."
+    - Remove exact duplicates on every column except the claim id.
+    - Join `reference/specialties.csv` for the specialty group (ENDO / GIHEP / OTHER).
+  reads: [bronze.claims, bronze.hcp_demographics, bronze.hco_reference, bronze.patients, bronze.velacur_device_tests, bronze.areas, bronze.area_plan_lives, bronze.market_access_plan_rules, bronze.site_operations]
+  writes: [silver.claims, silver.hcps, silver.hcos, silver.patients, silver.device_tests, silver.areas, silver.area_plan_lives, silver.plan_rules, silver.site_ops, silver.dq_issues]
+  rules: [GR-04, GR-05]
+  methods: []
+  preview: silver.dq_issues
+  docs: [docs/data-dictionary.md, docs/business-rules/README.md]
+
+nb_02_phase1_network:
+  title: "Platform 02 · Phase-1 doctor network (edges + influence)"
+  what: Builds (or reads) the phase-1 doctor referral network and its scores (degree, PageRank, eigenvector).
+  why: M2a-04 groups doctors by PageRank, C2-03 compares testers' centrality and C3 uses the doctors' eigenvector. In production `phase1.source = existing` reads the phase-1 tables instead of rebuilding them.
+  how:
+    - Edge = consecutive doctors in a patient's claim history on different days; weight = patients.
+    - Keep edges with weight and breadth above the phase-1 filters; cap patients per doctor pair.
+    - PageRank (damping 0.85), eigenvector per connected component, degree.
+  reads: [silver.claims, silver.hcps]
+  writes: [gold.phase1_edges, gold.phase1_influence]
+  rules: []
+  methods: [pagerank, eigenvector]
+  preview: gold.phase1_influence
+  docs: [docs/methods/graph-algorithms.md]
+
+m2a_01_definitions:
+  title: "M2a-01 · Patient stage definitions (definition pack)"
+  what: Writes the definition pack Madrigal signs off - every stage code, the exclusion codes and the first-occurrence rule.
+  why: SOW 3 requires written approval of definitions; this table is that record, and its version (`code_list_version`) is stamped on every output.
+  how:
+    - Read `config/reference/stage_codes.csv` and `exclusion_codes.csv`.
+    - One row per code with stage, code type, description and the rule text.
+  reads: []
+  writes: [gold.m2a_definition_pack]
+  rules: [BR-01, BR-02, BR-04]
+  methods: []
+  preview: gold.m2a_definition_pack
+  docs: [docs/tasks/m2a.md, docs/business-rules/BR-01-patient-stages.md]
+
+m2a_02_episodes_funnel:
+  title: "M2a-02/03 · Patient episodes and the doctor x month funnel"
+  what: One episode per patient with the first date and doctor of each stage (tested, diagnosed, treated, Rezdiffra); the doctor x month funnel; the stage table handed to M3a.
+  why: The funnel shows where patients stall between testing and Rezdiffra. First occurrence makes each patient count once per stage.
+  how:
+    - Tag claims with stages from the code lists (BR-01, BR-02).
+    - Remove patients with an exclusion code or under the minimum age.
+    - "First occurrence per stage; same-day ties: specialty rank, then lowest NPI."
+    - Count patients entering each stage by doctor and month; suppress cells 1-10.
+  reads: [silver.claims, silver.hcps, silver.patients]
+  writes: [silver.m2a_episodes, silver.m2a_stage_table, gold.m2a_funnel_hcp_month, gold.m2a_reconciliation]
+  rules: [BR-01, BR-02, BR-04, GR-01, GR-05]
+  methods: []
+  preview: gold.m2a_funnel_hcp_month
+  docs: [docs/tasks/m2a.md]
+
+m2a_03_conversion_survival:
+  title: "M2a-02 · Conversion rates and time to next stage"
+  what: Conversion between stages within 90 / 180 days on observed denominators, with Wilson intervals; Kaplan-Meier curves of time to the next stage.
+  why: A patient tested last week cannot have converted within 180 days yet. Using only patients with the full window (and Kaplan-Meier for the rest) avoids under-stating conversion.
+  how:
+    - Denominator = patients whose window ends before `data_end`.
+    - Wilson 95% interval for each rate.
+    - Kaplan-Meier from aggregated (day, events, censored) counts.
+  reads: [silver.m2a_episodes]
+  writes: [gold.m2a_conversion, gold.m2a_km]
+  rules: [GR-01, GR-05]
+  methods: [wilson, kaplan-meier]
+  preview: gold.m2a_conversion
+  docs: [docs/methods/statistics.md]
+
+m2a_04_maturity_stats:
+  title: "M2a-04 · Maturity curves and statistical comparisons"
+  what: Cohort (maturity) curves of Rezdiffra starts by months since a doctor's first test, split by phase-1 PageRank group, with bootstrap bands, a log-rank test and a chi-square / Fisher test.
+  why: Shows whether more central doctors' patients progress faster - as an association, never a performance label.
+  how:
+    - Month 0 = the doctor's first test; follow each doctor while observed (right-censoring).
+    - Bootstrap doctors for 95% bands; log-rank for time to Rezdiffra; 2x2 test within 180 days.
+  reads: [silver.m2a_episodes, gold.phase1_influence]
+  writes: [gold.m2a_maturity, gold.m2a_maturity_bands, gold.m2a_maturity_doctors, gold.m2a_stat_tests]
+  rules: [GR-01, GR-02]
+  methods: [bootstrap, log-rank, chi-square-fisher]
+  preview: gold.m2a_stat_tests
+  docs: [docs/methods/statistics.md]
+
+m3a_01_hcp_hco_mapping:
+  title: "M3a-01 · HCP to HCO mapping (BR-05)"
+  what: Gives every doctor one primary HCO (hospital / practice) by claim share, with a category (single / multi / unaffiliated), flags and an exception list.
+  why: Patient flow between HCOs needs each doctor's claims to land on an HCO. A shared doctor is flagged, never split.
+  how:
+    - Usable claims (valid NPI, not an organisation NPI, known doctor, last 12 months; unknown facility kept as unknown).
+    - Claims per doctor x HCO -> BR-05 rules 1-6 (minimum claims, top share, second share, near tie, ties).
+    - Check against the reference parent and reconcile claims in = used + excluded.
+  reads: [silver.claims, silver.hcps, silver.hcos]
+  writes: [gold.m3a_hcp_hco_map, gold.m3a_bipartite_edges, gold.m3a_exceptions, gold.m3a_mapping_reconciliation]
+  rules: [BR-05, BR-03, GR-05]
+  methods: [wilson]
+  preview: gold.m3a_hcp_hco_map
+  docs: [docs/tasks/m3a.md, docs/business-rules/BR-05-primary-hco.md]
+
+m3a_02_handoffs:
+  title: "M3a-02 · Handoffs between HCOs"
+  what: For each patient's consecutive stages, is the next stage at another HCO within the window (handoff), the same HCO (stay), an unknown HCO, or too late (dropped)?
+  why: Handoffs are the edges of the HCO flow graph. Only counts leave this step.
+  how:
+    - LEAD over each patient's stages ordered by date (Spark window).
+    - Map each stage's doctor to the primary HCO; classify; count by from, to, stage pair, month and kind.
+    - Window sensitivity at 90 / 180 / 365 days.
+  reads: [silver.m2a_stage_table, gold.m3a_hcp_hco_map]
+  writes: [silver.m3a_steps, gold.m3a_flows, gold.m3a_window_sensitivity]
+  rules: [BR-05, GR-01, GR-03]
+  methods: []
+  preview: gold.m3a_window_sensitivity
+  docs: [docs/tasks/m3a.md]
+
+m3a_03_hco_graph:
+  title: "M3a-03 · HCO graph: scores, communities and tests"
+  what: The HCO flow matrix with in / out strength, retention, HHI, PageRank, betweenness and Leiden communities; a modularity permutation test; bootstrap rank stability; health-system roll-up.
+  why: Finds the HCOs that receive or route patients and the groups of HCOs that mostly refer among themselves - inputs to C3.
+  how:
+    - "PageRank without self-loops; betweenness with distance = 1 / weight; Leiden on A + A^T."
+    - Modularity vs 500 degree-preserving shuffles; Poisson bootstrap over patients for rank intervals.
+  reads: [gold.m3a_flows, silver.m3a_steps, gold.m3a_hcp_hco_map, silver.hcos, gold.m2a_funnel_hcp_month]
+  writes: [gold.m3a_matrix, gold.m3a_hco_scores, gold.m3a_system_rollup, gold.m3a_funnel_by_category, gold.m3a_stat_tests, gold.m3a_rank_stability]
+  rules: [GR-03]
+  methods: [pagerank, betweenness, leiden, modularity-permutation, poisson-bootstrap, hhi]
+  preview: gold.m3a_hco_scores
+  docs: [docs/methods/graph-algorithms.md]
+
+m3a_04_handover_c3:
+  title: "M3a-04 · Handover to C3 (HCO table + personalised PageRank)"
+  what: One row per HCO for C3 (in-strength, PageRank, community, retention) plus personalised PageRank from every HCO.
+  why: C3's reach factor uses how far patients flow from a site to other HCOs.
+  how:
+    - Personalised PageRank restarting at each HCO; reach = score outside the HCO itself.
+  reads: [gold.m3a_hco_scores, gold.m3a_matrix]
+  writes: [gold.m3a_for_c3, gold.m3a_ppr]
+  rules: []
+  methods: [personalised-pagerank]
+  preview: gold.m3a_for_c3
+  docs: [docs/tasks/m3a.md]
+
+c2_01_profile_capture:
+  title: "C2-01 · Test profile, site resolution and capture rate"
+  what: Tags each device test by type (BR-06), matches each device site to an HCO (entity resolution) and measures the capture rate (claims tests / device tests) by site and month.
+  why: Claims miss some tests. The capture rate tells how much claims-based analysis under-counts testing.
+  how:
+    - "Type -> category from `reference/test_types.csv`; unknown types flagged, never dropped."
+    - Normalise names / addresses (abbreviations), exact address match or token-set fuzzy score; borderline -> review list.
+    - Capture = elastography claims at the HCO / device elastography tests.
+  reads: [silver.device_tests, silver.hcos, silver.claims]
+  writes: [gold.c2_test_profile, gold.c2_site_resolution, gold.c2_capture, gold.c2_capture_by_site]
+  rules: [BR-06, GR-01]
+  methods: [fuzzy-matching]
+  preview: gold.c2_capture_by_site
+  docs: [docs/tasks/c2.md, docs/business-rules/BR-06-test-types.md]
+
+c2_02_conversion:
+  title: "C2-02 · Diagnoses and Rezdiffra starts after testing"
+  what: Diagnoses and Rezdiffra starts at the site's linked doctors within 90 / 180 days of the tests, per 100 tests, with exact Poisson intervals.
+  why: Shows whether testing at a site is followed by treatment - an association at site level (no patient linkage without tokenization).
+  how:
+    - Linked doctors = doctors who ordered tests on the device (option `ordering+hco` adds the HCO's doctors).
+    - Only months whose full window ends before `data_end` get a rate.
+  reads: [silver.device_tests, gold.c2_site_resolution, silver.m2a_episodes, gold.m3a_hcp_hco_map, gold.c2_capture_by_site]
+  writes: [gold.c2_lagged, gold.c2_site_stats]
+  rules: [GR-01, GR-02]
+  methods: [poisson-exact, wilson]
+  preview: gold.c2_site_stats
+  docs: [docs/methods/statistics.md]
+
+c2_03_adoption:
+  title: "C2-03 · Adoption and spread of testing"
+  what: New vs repeat testers per month; are testers more central (Mann-Whitney U)?; peer exposure (share of network neighbours already testing) and a chi-square / Fisher comparison.
+  why: Tells the field whether testing spreads through doctor networks. Descriptive, not causal.
+  how:
+    - First test month per doctor; exposure computed in Spark for every doctor-month at risk after the warm-up.
+    - High exposure = at or above the median.
+  reads: [silver.device_tests, gold.phase1_edges, gold.phase1_influence]
+  writes: [gold.c2_new_repeat, gold.c2_site_new_repeat, gold.c2_centrality, gold.c2_peer_exposure, gold.c2_peer_exposure_by_month, gold.c2_stat_tests]
+  rules: [GR-02]
+  methods: [mann-whitney, chi-square-fisher]
+  preview: gold.c2_stat_tests
+  docs: [docs/tasks/c2.md]
+
+c2_04_handover_c3:
+  title: "C2-04 · Handover to C3 (site x month, area x month)"
+  what: One aggregated table of tests by site and month (capture, conversion, new / repeat testers) and device tests by patient area.
+  why: C3 uses it for the demand and overlap factors.
+  how:
+    - Join capture, lagged association and new / repeat testers; suppress counts 1-10 in display columns.
+  reads: [gold.c2_capture, gold.c2_lagged, gold.c2_site_new_repeat, silver.device_tests]
+  writes: [gold.c2_to_c3_site_month, gold.c2_to_c3_area_month]
+  rules: [GR-01, GR-03]
+  methods: []
+  preview: gold.c2_to_c3_site_month
+  docs: [docs/tasks/c2.md]
+
+c4_01_plan_rules:
+  title: "C4-01 · Market Access plan rules"
+  what: The plan rules in force on the snapshot date (which specialist may prescribe, which tests a plan accepts).
+  why: A suggested partner the patient's plan does not accept is useless; C4-03 and C3 filter on these rules.
+  how:
+    - in_force = effective_from <= as_of <= effective_to; requirements mapped via `reference/plan_requirements.csv`.
+    - Two live rules for one plan and region stop the run.
+  reads: [silver.plan_rules]
+  writes: [gold.c4_plan_rules]
+  rules: [GR-05]
+  methods: []
+  preview: gold.c4_plan_rules
+  docs: [docs/tasks/c4.md]
+
+c4_02_subnetwork_hubs:
+  title: "C4-02 · Endo -> GI/Hep subnetwork, backbone and partner hubs"
+  what: Shared-patient links between doctors (Spark), the endo <-> GI/Hep subnetwork, the disparity-filter backbone and the ranked GI/Hep partner hubs.
+  why: Shows which GI/Hep doctors endocrinologists already send patients to. Links are shared patients, not referrals (BR-03).
+  how:
+    - Visits of MASH-relevant patients in the last 365 days; one first visit per patient and doctor.
+    - Pair counts with direction (who saw the patient first) and evidence dates.
+    - Disparity filter (alpha 0.05) from both ends; hubs ranked by mean rank of strength, PageRank, eigenvector, HITS authority.
+  reads: [silver.claims, silver.m2a_episodes, silver.hcps, gold.m3a_hcp_hco_map]
+  writes: [silver.c4_visits, silver.c4_links, silver.c4_communities, gold.c4_observed_links, gold.c4_partner_hubs, gold.c4_endo_hubs, gold.c4_multiple_testing, gold.c4_visit_reconciliation]
+  rules: [BR-03, GR-01, GR-03, GR-06]
+  methods: [disparity-filter, pagerank, eigenvector, hits, leiden]
+  preview: gold.c4_partner_hubs
+  docs: [docs/tasks/c4.md, docs/methods/graph-algorithms.md]
+
+c4_03_gaps_candidates:
+  title: "C4-03 · Partnership gaps and candidate partners"
+  what: Classifies endos (partnered / weak / isolate / low volume), lists the gaps, and suggests likely GI/Hep partners with evidence, plan-rule coverage, a sensitivity grid and a time-split backtest.
+  why: Gives the field a short, evidence-backed list per endo - labelled inferred, kept apart from observed links.
+  how:
+    - Candidate = active GI/Hep hub within 100 km with at least one shared contact and no link yet.
+    - Score = weighted Adamic-Adar, Jaccard, same HCO, same community, closeness; plan coverage >= 50%.
+    - Backtest - hide the last 180 days, score every pair, check which linked later (AUC, precision@3).
+  reads: [silver.c4_links, silver.c4_communities, silver.c4_visits, gold.c4_plan_rules, silver.hcps, gold.m3a_hcp_hco_map]
+  writes: [gold.c4_endo_status, gold.c4_endo_gaps, gold.c4_candidate_partners, gold.c4_candidates_excluded, gold.c4_sensitivity, gold.c4_backtest]
+  rules: [GR-01, GR-06]
+  methods: [link-prediction, auc]
+  preview: gold.c4_candidate_partners
+  docs: [docs/tasks/c4.md]
+
+c4_04_evidence_pack:
+  title: "C4-04 · Evidence pack checks"
+  what: Re-reads every published C4 table and checks the guardrails across them (no patient columns, suppression, observed vs inferred labels, sensitivity reproduces the chosen settings).
+  why: Madrigal and Legal / Privacy / Compliance review this pack before any field use (field-use gate).
+  how:
+    - Cross-table checks; the run summary lists parameters, counts, tables and limitations.
+  reads: [gold.c4_plan_rules, gold.c4_observed_links, gold.c4_partner_hubs, gold.c4_endo_status, gold.c4_endo_gaps, gold.c4_candidate_partners, gold.c4_sensitivity]
+  writes: []
+  rules: [GR-01, GR-03, GR-06, GR-07]
+  methods: []
+  preview: gold.ops_run_checks
+  docs: [docs/tasks/c4.md]
+
+c3_01_factors_eligibility:
+  title: "C3-01/02 · Eligible sites, catchments and the five factors"
+  what: Eligibility of every HCO (with a written reason), catchments, liver-test demand by area, and the five factors (demand, reach, conversion, overlap, access).
+  why: The placement engine needs comparable numbers per candidate site; an ineligible site must say why.
+  how:
+    - Eligible = no device yet, ready, enough capacity, short lead time.
+    - Demand = device tests + claims liver tests (no double count of captured device tests), last 180 days.
+    - Conversion shrunk toward the overall rate (empirical Bayes); overlap = max Jaccard with existing devices.
+  reads: [silver.hcos, silver.site_ops, silver.areas, silver.area_plan_lives, silver.plan_rules, silver.claims, silver.patients, silver.m2a_episodes, gold.c2_to_c3_area_month, gold.c2_site_resolution, gold.m3a_for_c3, gold.m3a_hcp_hco_map, gold.phase1_influence]
+  writes: [gold.c3_site_factors, gold.c3_catchments, gold.c3_area_demand]
+  rules: [GR-05]
+  methods: [empirical-bayes, z-score]
+  preview: gold.c3_site_factors
+  docs: [docs/tasks/c3.md]
+
+c3_02_placement_engine:
+  title: "C3-03 · Placement engine (picks, bench, stability, sensitivity)"
+  what: Ranks eligible sites, picks the next devices with greedy maximum coverage and a community cap, writes the bench, swap check, pick stability, weight sensitivity and the decision-log template.
+  why: A repeatable, explainable placement each cycle; the business approves or overrides each pick in the decision log.
+  how:
+    - z-score each factor; composite = sum(weight x z); demand re-scored as uncovered demand each round.
+    - Bench = best remaining; swaps that would cover more demand are reported, not applied.
+    - Poisson-resampled demand (300 runs) -> pick probability; +-0.10 weight changes -> Spearman vs the base ranking.
+  reads: [gold.c3_site_factors, gold.c3_catchments, gold.c3_area_demand]
+  writes: [gold.c3_ranked, gold.c3_picks, gold.c3_bench, gold.c3_swap_check, gold.c3_pick_stability, gold.c3_weight_sensitivity, gold.c3_decision_log]
+  rules: [GR-07]
+  methods: [greedy-max-coverage, z-score, poisson-bootstrap, spearman]
+  preview: gold.c3_picks
+  docs: [docs/tasks/c3.md, docs/methods/optimisation.md]

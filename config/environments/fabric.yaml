@@ -1,0 +1,17 @@
+# Microsoft Fabric. Edit the workspace and lakehouse names to match yours (or pass `workspace` as a notebook parameter).
+platform: fabric
+storage:
+  # path:    tables are addressed by OneLake path abfss://<workspace>@onelake.dfs.fabric.microsoft.com/<lakehouse>.Lakehouse/Tables/...
+  #          Works with no default lakehouse attached to the notebook and across workspaces. Fabric registers every
+  #          Delta folder under Tables/ as a table automatically. (Default; recommended.)
+  # catalog: tables are addressed as `workspace`.`lakehouse`.`schema`.`table` through the Spark catalog
+  #          (schema-enabled lakehouses; attach a schema-enabled default lakehouse to the notebooks).
+  access: path
+  workspace: "Renewal-Dev"      # workspace name (no spaces) or workspace id; the notebook parameter `workspace` overrides it
+  lakehouses:
+    bronze: lh_renewal_bronze
+    silver: lh_renewal_silver
+    gold: lh_renewal_gold
+  schema: dbo
+  use_schemas: true             # lakehouses created with enableSchemas=true (scripts/fabric_deploy.py does this)
+  onelake_host: onelake.dfs.fabric.microsoft.com

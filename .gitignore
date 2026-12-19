@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+src/renewal/_bundled_config/
+# Local lakehouse, executed notebooks and Spark scratch
+.lakehouse/
+.runs/
+spark-warehouse/
+metastore_db/
+derby.log
+# Secrets: never commit credentials
+.env
+*.pem
+*.pfx
+*.p12
+# OS / editors
+.DS_Store
+.vscode/settings.json
+.idea/
+# Real environment files name internal infrastructure: keep them out of public repos
+config/environments/*production.yaml
+!config/environments/*.template.yaml

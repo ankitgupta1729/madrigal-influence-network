@@ -1,0 +1,23 @@
+# C4 Endo -> GI/Hep partnerships. Specialty groups: reference/specialties.csv. Plan rule mapping:
+# reference/plan_requirements.csv. All thresholds and weights are PROPOSED.
+lookback_days: 365
+link_rule: shared                 # shared (patient seen by both) | consecutive (phase-1 hand-off rule)
+max_hcp_per_patient: 100
+alpha: 0.05                       # disparity filter
+single_link_is_significant: false # a doctor's only link cannot be tested: the other end decides
+damping: 0.85
+min_relevant_patients: 20
+weak_tie_below: 3
+max_distance_km: 100
+min_common_contacts: 1
+top_k: 3
+weights: {adamic_adar: 0.35, jaccard: 0.15, same_hco: 0.20, same_community: 0.15, distance: 0.15}
+confidence: {high_min_contacts: 3, medium_min_contacts: 2}
+apply_plan_rules: true
+plan_min_coverage: 0.5
+community_method: leiden
+community_resolution: 1.0
+seed: 42
+sensitivity: {alpha: [0.01, 0.05, 0.10], weak_tie_below: [2, 3, 5], min_relevant_patients: [10, 20, 30]}
+backtest_horizon_days: 180
+evidence_contacts_listed: 10      # at most this many shared-contact NPIs written per suggestion

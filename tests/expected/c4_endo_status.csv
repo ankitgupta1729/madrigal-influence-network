@@ -1,0 +1,43 @@
+hcp_npi,full_name,madrigal_specialty,metro,region,primary_hco,relevant_patients,gi_links,strongest_shared,strongest_partner,backbone_partners,status
+1000100093,Dr. Tara Larsen,ENDO,Lakeside,Northeast,H1,34,3,12,1000100010,0,partnered
+1000100101,Dr. Farid Haddad,ENDO,Lakeside,Northeast,H2,38,5,19,1000100028,1,partnered
+1000100119,Dr. Carla Brown,ENDO,Lakeside,Northeast,H4,35,5,18,1000100010,1,partnered
+1000100127,Dr. Kavya Kowalski,ENDO,Lakeside,Northeast,H1,47,6,26,1000100010,1,partnered
+1000100135,Dr. Farid Silva,ENDO,Lakeside,Northeast,H13,26,3,12,1000100010,1,partnered
+1000100143,Dr. Farid Ito,ENDO,Lakeside,Northeast,H1,30,3,15,1000100010,1,partnered
+1000100150,Dr. Dev Haddad,ENDO,Lakeside,Northeast,H2,19,4,4,1000100077,0,low_volume
+1000100168,Dr. Quinn Walsh,APP_ENDO,Lakeside,Northeast,H4,33,5,6,1000100069,0,partnered
+1000100176,Dr. Jamal Fischer,ENDO,Lakeside,Northeast,H11,22,1,1,1000100036,0,weak
+1000100184,Dr. Sanjay Ortiz,ENDO,Lakeside,Northeast,H13,25,2,1,1000100010,0,weak
+1000100788,Dr. Carla Mensah,ENDO,Bayview,West,H22,35,4,15,1000100705,1,partnered
+1000100796,Dr. Tara Duarte,ENDO,Bayview,West,H24,47,4,18,1000100689,0,partnered
+1000100804,Dr. Tara Moreau,ENDO,Bayview,West,H8,49,5,21,1000100697,1,partnered
+1000100812,Dr. Sanjay Varga,ENDO,Bayview,West,H21,30,3,17,1000100689,1,partnered
+1000100820,Dr. Ximena Okafor,ENDO,Bayview,West,H22,19,7,2,1000100689,0,low_volume
+1000100838,Dr. Grace Mensah,APP_ENDO,Bayview,West,H24,31,6,6,1000100754,0,partnered
+1000100846,Dr. Quinn Larsen,ENDO,Bayview,West,H8,34,1,2,1000100689,0,weak
+1000100853,Dr. Yusuf Walsh,ENDO,Bayview,West,H21,31,1,1,1000100721,0,weak
+1000100861,Dr. Wei Ito,ENDO,Bayview,West,H22,27,0,0,,0,isolate
+1000100879,Dr. Elena Chen,ENDO,Bayview,West,H24,26,0,0,,0,isolate
+1000100887,Dr. Farid Singh,APP_ENDO,Bayview,West,H8,8,4,3,1000100689,0,low_volume
+1000100895,Dr. Liam Walsh,ENDO,Bayview,West,H8,9,3,2,1000100689,0,low_volume
+1000100499,Dr. Tara Reyes,ENDO,Prairie City,Midwest,H7,36,6,4,1000100374,0,partnered
+1000100507,Dr. Grace Reyes,APP_ENDO,Prairie City,Midwest,H16,23,6,8,1000100374,0,partnered
+1000100515,Dr. Wei Rao,ENDO,Prairie City,Midwest,H18,27,1,2,1000100366,0,weak
+1000100523,Dr. Hiro Okafor,ENDO,Prairie City,Midwest,H19,36,1,1,1000100366,0,weak
+1000100531,Dr. Olga Brown,ENDO,Prairie City,Midwest,H3,22,0,0,,0,isolate
+1000100549,Dr. Jamal Khan,ENDO,Prairie City,Midwest,H7,18,0,0,,0,low_volume
+1000100556,Dr. Elena Larsen,APP_ENDO,Prairie City,Midwest,H17,7,2,2,1000100424,0,low_volume
+1000100564,Dr. Wei Haddad,ENDO,Prairie City,Midwest,H18,9,2,4,1000100358,0,low_volume
+1000100762,Dr. Pavel Reyes,ENDO,Bayview,West,H8,24,4,15,1000100689,1,partnered
+1000100770,Dr. Ximena Khan,ENDO,Bayview,West,H21,25,2,8,1000100713,0,partnered
+1000100192,Dr. Jamal Novak,ENDO,Lakeside,Northeast,H1,24,0,0,,0,isolate
+1000100200,Dr. Noah Ortiz,ENDO,Lakeside,Northeast,H2,22,0,0,,0,isolate
+1000100218,Dr. Quinn Moreau,APP_ENDO,Lakeside,Northeast,H4,7,2,3,1000100010,0,low_volume
+1000100226,Dr. Kavya Singh,ENDO,Lakeside,Northeast,H11,4,0,0,,0,low_volume
+1000100432,Dr. Zoe Chen,ENDO,Prairie City,Midwest,H3,35,4,14,1000100390,1,partnered
+1000100440,Dr. Tara Haddad,ENDO,Prairie City,Midwest,H7,42,5,18,1000100366,2,partnered
+1000100457,Dr. Farid Rao,ENDO,Prairie City,Midwest,H17,56,6,24,1000100416,1,partnered
+1000100465,Dr. Maya Silva,ENDO,Prairie City,Midwest,H18,32,4,15,1000100358,1,partnered
+1000100473,Dr. Pavel Rao,ENDO,Prairie City,Midwest,H19,33,5,13,1000100366,1,partnered
+1000100481,Dr. Kavya Fischer,ENDO,Prairie City,Midwest,H3,45,3,17,1000100366,0,partnered

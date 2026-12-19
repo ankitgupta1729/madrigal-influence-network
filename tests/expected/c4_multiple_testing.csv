@@ -1,0 +1,2 @@
+disparity_tests,alpha,expected_false_keeps_if_all_noise,links_kept,note
+251,0.05,12.55,15,"Each link is tested from both ends; with many tests some 'significant' links are luck. Compare links kept with tests x alpha; the backbone is a filter, not proof of a partnership."

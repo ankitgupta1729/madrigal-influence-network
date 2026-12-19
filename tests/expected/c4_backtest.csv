@@ -1,0 +1,5 @@
+score,auc,precision_at_3,random_rate,pairs_scored,pairs_linked_later,cutoff_date
+C4 composite score,0.8970506912,0.1507936508,0.02799552072,893,25,2026-06-03
+closeness only (-distance),0.8656221198,,0.02799552072,893,25,2026-06-03
+Adamic-Adar only,0.9175345622,,0.02799552072,893,25,2026-06-03
+Jaccard only,0.9178110599,,0.02799552072,893,25,2026-06-03

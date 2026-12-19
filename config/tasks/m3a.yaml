@@ -1,0 +1,15 @@
+# M3a HCO patient flow. BR-05 thresholds are PROPOSED (see the BR-05 thresholds guide).
+lookback_days: 365
+min_claims: 5                     # Rule 1
+single_top: 0.60                  # Rule 2: top share >= this ...
+multi_second: 0.25                # ... and second share < this; Rule 3: second >= this -> multi
+near_tie_gap: 0.15                # Rule 4: top - second < this -> multi
+reference_match_target: 0.80      # validation check 5 (PROPOSED)
+handoff_window_days: 180          # M3a-02 (PROPOSED)
+window_sensitivity: [90, 180, 365]
+damping: 0.85                     # PageRank (self-loops removed)
+community_method: leiden          # leiden (needs python-igraph + leidenalg) | louvain (networkx); falls back to louvain
+community_resolution: 1.0
+seed: 42
+permutation_runs: 500             # modularity null model
+bootstrap_runs: 200               # PageRank rank stability (Poisson bootstrap over patients)

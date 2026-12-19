@@ -1,0 +1,15 @@
+# M2a HCP pathway funnel. Code lists live in reference/stage_codes.csv and reference/exclusion_codes.csv.
+code_list_version: "BR01_v1"     # PROPOSED (BR-01 / BR-02); stamped on every output
+stage_order: ["T", "D", "Tx", "R"]
+stage_names: {T: tested, D: diagnosed, Tx: treated, R: rezdiffra}
+min_age: 18                       # patients younger than this at their first stage event are excluded
+others_same_day_rank: 1           # same-day rule rank for specialties not in reference/specialties.csv
+conversion_windows_days: [90, 180]   # PROPOSED
+conversion_pairs: [["T", "D"], ["D", "Tx"], ["Tx", "R"], ["T", "R"]]
+km_pairs: [["T", "D"], ["D", "Tx"], ["Tx", "R"], ["T", "R"]]
+maturity_months: 12
+maturity_groups: 5                # PageRank groups: 10 (deciles) in production; 5 on the 100 synthetic doctors
+bootstrap_runs: 2000              # maturity-curve bands
+bootstrap_seed: 7
+band_months: [6, 12]
+group_test_window_days: 180       # chi-square / Fisher on Rezdiffra within this many days

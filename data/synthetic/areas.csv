@@ -1,0 +1,43 @@
+area_id,metro,region,latitude,longitude,population
+02131,Lakeside,Northeast,42.3611,-70.9585,47670
+02132,Lakeside,Northeast,42.5653,-71.171,25871
+02133,Lakeside,Northeast,42.5055,-70.8124,39222
+02134,Lakeside,Northeast,42.2806,-70.8808,29199
+02135,Lakeside,Northeast,42.1607,-71.1289,34221
+02136,Lakeside,Northeast,42.5525,-71.0802,41230
+02137,Lakeside,Northeast,42.182,-70.5749,34401
+02138,Lakeside,Northeast,42.3146,-71.0465,25024
+02139,Lakeside,Northeast,42.4996,-70.5867,6043
+02140,Lakeside,Northeast,42.2953,-70.6568,54903
+02141,Lakeside,Northeast,42.5066,-71.0876,24847
+02142,Lakeside,Northeast,42.3913,-70.9734,32696
+02143,Lakeside,Northeast,42.555,-70.7317,18322
+02144,Lakeside,Northeast,42.1975,-70.57,48697
+60631,Prairie City,Midwest,42.1622,-87.9477,52042
+60632,Prairie City,Midwest,41.9555,-87.2912,48772
+60633,Prairie City,Midwest,42.0275,-87.5169,55193
+60634,Prairie City,Midwest,41.6467,-87.6369,13357
+60635,Prairie City,Midwest,41.5509,-87.9049,50117
+60636,Prairie City,Midwest,42.2598,-87.4931,34784
+60637,Prairie City,Midwest,41.9787,-87.834,37139
+60638,Prairie City,Midwest,41.8428,-87.6061,16381
+60639,Prairie City,Midwest,41.93,-87.171,12943
+60640,Prairie City,Midwest,41.7694,-87.8675,27978
+60641,Prairie City,Midwest,42.1601,-87.6813,42301
+60642,Prairie City,Midwest,41.5439,-87.6342,21609
+60643,Prairie City,Midwest,41.5666,-87.3498,24994
+60644,Prairie City,Midwest,42.1196,-88.0224,50659
+94131,Bayview,West,37.3971,-122.3482,59398
+94132,Bayview,West,38.1069,-122.4829,47703
+94133,Bayview,West,38.055,-122.1473,15605
+94134,Bayview,West,38.006,-122.762,58257
+94135,Bayview,West,38.0564,-122.615,28943
+94136,Bayview,West,37.9359,-122.1872,44874
+94137,Bayview,West,37.646,-122.5342,39592
+94138,Bayview,West,37.5629,-122.7449,37953
+94139,Bayview,West,37.9892,-122.2745,32898
+94140,Bayview,West,37.9252,-122.3421,38555
+94141,Bayview,West,37.5862,-122.6563,17212
+94142,Bayview,West,37.4653,-122.2336,38103
+94143,Bayview,West,37.5508,-122.4749,13386
+94144,Bayview,West,37.9764,-122.4137,7086

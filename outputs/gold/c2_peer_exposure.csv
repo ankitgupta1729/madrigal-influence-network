@@ -1,0 +1,3 @@
+exposed,doctor_months,starts,start_rate_per_100_doctor_months,as_of_date,run_id,code_list_version
+True,373,29,7.774798928,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1
+False,354,14,3.95480226,2026-11-30,renewal_20261130_20261219T185029Z,BR01_v1

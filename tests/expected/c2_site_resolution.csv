@@ -1,0 +1,7 @@
+device_id,site_name,site_address,normalised,best_hco,name_score,address_score,combined,method,hco_id
+DEV-02,Lakeside Med Ctr,12 Main St,lakeside medical center | 12 main street,H1,57.8,100,83.1,exact address + similar name,H1
+DEV-03,Pine Valley G.I.,300 Pine Valley Pkwy,pine valley gi | 300 pine valley parkway,H6,100,100,100,exact address + similar name,H6
+DEV-04,Lakeshore Liver Inst,640 Lakeshore Dr,lakeshore liver institute | 640 lakeshore drive,H15,100,100,100,exact address + similar name,H15
+DEV-01,Hillcrest Liver Ctr,5 Hillcrest Rd,hillcrest liver center | 5 hillcrest road,H5,100,100,100,exact address + similar name,H5
+DEV-05,Mission Bay Liver Clin.,60 Mission Bay St,mission bay liver clinic | 60 mission bay street,H20,100,100,100,exact address + similar name,H20
+DEV-06,Mobile Unit 3,Various,mobile unit 3 | various,H10,45.7,35.7,39.7,review (no match),

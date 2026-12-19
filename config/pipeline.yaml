@@ -1,0 +1,33 @@
+# =====================================================================================================================
+# pipeline.yaml -- settings shared by every task. Environment files (environments/<env>.yaml) are merged on top.
+# Every value marked PROPOSED still needs Madrigal's sign-off (business rules BR-xx, issue "thresholds not agreed").
+# =====================================================================================================================
+project: madrigal-renewal
+
+run:
+  as_of_date: "2026-11-30"      # snapshot date (Step 0 of every task); a notebook parameter can override it
+  data_end: "2026-10-31"        # last date with complete claims; follow-up windows must end before this
+  run_id_prefix: "renewal"      # run ids look like renewal_20261130_<UTC timestamp> unless the orchestrator passes one
+  min_cell_size: 11             # PROPOSED: counts 1..10 shown as "<11" in every *_display column
+  fail_on_check_failure: true   # a failed recorded check stops the notebook (after the check table is written)
+
+input:
+  # "synthetic": bronze tables are created by notebooks/00_platform/nb_00_generate_synthetic_bronze
+  # "source":    bronze is your real data; environments/<env>.yaml -> sources maps each logical input to a table
+  mode: synthetic
+  synthetic_seed: 20261217
+
+storage:
+  # One lakehouse per medallion layer (the Fabric medallion pattern). Names are overridden per environment.
+  lakehouses:
+    bronze: lh_renewal_bronze
+    silver: lh_renewal_silver
+    gold: lh_renewal_gold
+  schema: dbo                   # schema inside each lakehouse (schema-enabled lakehouses); set use_schemas: false otherwise
+  use_schemas: true
+
+spark:
+  # Tuning applied with spark.conf.set at the start of every notebook (keys must be Spark SQL configs)
+  conf:
+    spark.sql.session.timeZone: "UTC"
+    spark.sql.shuffle.partitions: "200"
