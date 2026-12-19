@@ -8,7 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out (this repository uses SHA-256 object ids, which actions/checkout does not support yet)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - uses: actions/setup-java@v4
@@ -28,7 +33,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out (this repository uses SHA-256 object ids, which actions/checkout does not support yet)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - uses: actions/setup-java@v4
